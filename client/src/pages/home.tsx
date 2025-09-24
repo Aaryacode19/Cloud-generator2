@@ -59,7 +59,7 @@ export default function Home() {
   const queryClient = useQueryClient();
 
   // Fetch scripture files
-  const { data: scriptureFiles = [] } = useQuery<ScriptureFile[]>({
+  const { data: scriptureFiles = [], refetch: refetchScriptures } = useQuery<ScriptureFile[]>({
     queryKey: ["/api/scriptures"],
   });
 
@@ -73,6 +73,7 @@ export default function Home() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/scriptures"] });
+      refetchScriptures(); // Explicitly refetch
       toast({
         title: "Upload successful",
         description: "Scripture file uploaded successfully.",
@@ -174,11 +175,12 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+        {/* Mobile-first centered layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8">
           
-          {/* Sidebar Controls */}
-          <div className="lg:col-span-1 space-y-6">
+          {/* Controls Section - Centered on mobile, left on desktop */}
+          <div className="lg:col-span-2 space-y-4 sm:space-y-6 order-1 lg:order-1">
             
             {/* File Upload Section */}
             <Card>
@@ -220,11 +222,17 @@ export default function Home() {
                     <SelectValue placeholder="Choose a scripture..." />
                   </SelectTrigger>
                   <SelectContent>
-                    {scriptureFiles.map((file) => (
-                      <SelectItem key={file.id} value={file.id}>
-                        {file.originalName}
+                    {scriptureFiles.length > 0 ? (
+                      scriptureFiles.map((file) => (
+                        <SelectItem key={file.id} value={file.id}>
+                          {file.originalName}
+                        </SelectItem>
+                      ))
+                    ) : (
+                      <SelectItem value="no-files" disabled>
+                        No scripture files uploaded yet
                       </SelectItem>
-                    ))}
+                    )}
                   </SelectContent>
                 </Select>
               </CardContent>
@@ -263,7 +271,7 @@ export default function Home() {
               <CardContent className="space-y-4">
                 <Button 
                   onClick={handleRunAnalysis}
-                  className="w-full"
+                  className="w-full text-base py-3 sm:py-2 sm:text-sm"
                   disabled={!selectedScripture || isAnalyzing}
                   data-testid="button-analyze"
                 >
@@ -313,8 +321,8 @@ export default function Home() {
             </Card>
           </div>
 
-          {/* Main Content Area */}
-          <div className="lg:col-span-3 space-y-6">
+          {/* Main Content Area - Full width on mobile, right on desktop */}
+          <div className="lg:col-span-3 space-y-4 sm:space-y-6 order-2 lg:order-2">
 
             {/* Analysis Status */}
             {currentAnalysis && (
