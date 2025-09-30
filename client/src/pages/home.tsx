@@ -172,12 +172,12 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
-        {/* Mobile-first centered layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+        {/* Centered layout */}
+        <div className="space-y-6 lg:space-y-8">
           
-          {/* Controls Section - Centered on mobile, left on desktop */}
-          <div className="lg:col-span-2 space-y-4 sm:space-y-6 order-1 lg:order-1">
+          {/* Controls Section */}
+          <div className="space-y-4 sm:space-y-6">
             
             {/* File Upload Section */}
             <Card>
@@ -318,8 +318,8 @@ export default function Home() {
             </Card>
           </div>
 
-          {/* Main Content Area - Full width on mobile, right on desktop */}
-          <div className="lg:col-span-3 space-y-4 sm:space-y-6 order-2 lg:order-2">
+          {/* Main Content Area */}
+          <div className="space-y-4 sm:space-y-6">
 
             {/* Analysis Status */}
             {currentAnalysis && (
