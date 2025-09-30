@@ -45,6 +45,12 @@ interface AnalysisResult {
   processingTime: string;
 }
 
+interface GlossaryData {
+  definition: string;
+  context: string;
+  relatedTerms: string[];
+}
+
 export default function Home() {
   const [selectedScripture, setSelectedScripture] = useState<string>("");
   const [searchTerm, setSearchTerm] = useState("");
