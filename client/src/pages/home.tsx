@@ -19,9 +19,7 @@ import {
   BarChart3, 
   Play, 
   Download, 
-  Settings, 
   HelpCircle,
-  Scroll,
   Cloud,
   List
 } from "lucide-react";
@@ -60,6 +58,7 @@ export default function Home() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [glossaryTerm, setGlossaryTerm] = useState<string | null>(null);
   const [currentAnalysis, setCurrentAnalysis] = useState<AnalysisResult | null>(null);
+  const [showInfo, setShowInfo] = useState(false);
 
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -158,23 +157,15 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-gradient-to-br from-primary to-purple-600 rounded-lg flex items-center justify-center">
-                <Scroll className="h-4 w-4 text-primary-foreground" />
-              </div>
               <h1 className="text-xl font-bold text-foreground">Scripture Analyzer</h1>
             </div>
             <div className="flex items-center space-x-4">
               <button 
                 className="text-muted-foreground hover:text-foreground transition-colors"
-                data-testid="button-help"
+                onClick={() => setShowInfo(!showInfo)}
+                data-testid="button-info"
               >
                 <HelpCircle className="h-5 w-5" />
-              </button>
-              <button 
-                className="text-muted-foreground hover:text-foreground transition-colors"
-                data-testid="button-settings"
-              >
-                <Settings className="h-5 w-5" />
               </button>
             </div>
           </div>
@@ -449,6 +440,52 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      {/* Info Modal */}
+      {showInfo && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50" onClick={() => setShowInfo(false)}>
+          <Card className="max-w-2xl mx-4 p-6" onClick={(e) => e.stopPropagation()}>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <HelpCircle className="h-5 w-5 text-primary mr-2" />
+                About Scripture Analyzer
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <h3 className="font-semibold text-foreground mb-2">What is Scripture Analyzer?</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Scripture Analyzer is a powerful tool for analyzing sacred texts. Upload scripture files, search for specific words, and gain insights through word frequency analysis and visual word clouds.
+                </p>
+              </div>
+              
+              <div>
+                <h3 className="font-semibold text-foreground mb-2">How to Use</h3>
+                <ul className="text-sm text-muted-foreground space-y-2 list-disc list-inside">
+                  <li>Upload a scripture file (ZIP format)</li>
+                  <li>Select the uploaded scripture from the dropdown</li>
+                  <li>Optionally enter a word to search for in the text</li>
+                  <li>Click "Run Analysis" to generate insights</li>
+                  <li>View word clouds, frequency charts, and search results</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-foreground mb-2">Search Feature</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  When you search for a word, the app will show you where it appears in the text and, if available, display the word's meaning and context from the built-in glossary.
+                </p>
+              </div>
+              
+              <div className="flex justify-end pt-4">
+                <Button onClick={() => setShowInfo(false)} data-testid="button-close-info">
+                  Close
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
 
       {/* Glossary Modal */}
       <GlossaryModal
