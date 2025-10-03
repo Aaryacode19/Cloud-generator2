@@ -1,20 +1,17 @@
 import { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-import { UploadZone } from "@/components/upload-zone";
 import { WordCloud } from "@/components/word-cloud";
 import { FrequencyChart } from "@/components/frequency-chart";
 import { SearchResults } from "@/components/search-results";
 import { GlossaryModal } from "@/components/glossary-modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { useQuery } from "@tanstack/react-query";
 import { 
-  Upload, 
-  Book, 
   Search, 
   BarChart3, 
   Play, 
@@ -23,13 +20,6 @@ import {
   Cloud,
   List
 } from "lucide-react";
-
-interface ScriptureFile {
-  id: string;
-  filename: string;
-  originalName: string;
-  uploadedAt: string;
-}
 
 interface AnalysisResult {
   id: string;
@@ -50,7 +40,6 @@ interface GlossaryData {
 }
 
 export default function Home() {
-  const [selectedScripture, setSelectedScripture] = useState<string>("");
   const [searchTerm, setSearchTerm] = useState("");
   const [showWordCloud, setShowWordCloud] = useState(true);
   const [showFrequency, setShowFrequency] = useState(true);
@@ -61,42 +50,11 @@ export default function Home() {
   const [showInfo, setShowInfo] = useState(false);
 
   const { toast } = useToast();
-  const queryClient = useQueryClient();
-
-  // Fetch scripture files
-  const { data: scriptureFiles = [], refetch: refetchScriptures } = useQuery<ScriptureFile[]>({
-    queryKey: ["/api/scriptures"],
-  });
-
-  // Upload mutation
-  const uploadMutation = useMutation({
-    mutationFn: async (file: File) => {
-      const formData = new FormData();
-      formData.append("file", file);
-      const res = await apiRequest("POST", "/api/upload", formData);
-      return res.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/scriptures"] });
-      refetchScriptures(); // Explicitly refetch
-      toast({
-        title: "Upload successful",
-        description: "Scripture file uploaded successfully.",
-      });
-    },
-    onError: (error) => {
-      toast({
-        title: "Upload failed",
-        description: error.message,
-        variant: "destructive",
-      });
-    },
-  });
 
   // Analysis mutation
   const analysisMutation = useMutation({
-    mutationFn: async ({ scriptureId, searchTerm }: { scriptureId: string; searchTerm?: string }) => {
-      const res = await apiRequest("POST", "/api/analyze", { scriptureId, searchTerm });
+    mutationFn: async ({ searchTerm }: { searchTerm?: string }) => {
+      const res = await apiRequest("POST", "/api/analyze", { searchTerm });
       return res.json();
     },
     onSuccess: (data: AnalysisResult) => {
@@ -123,23 +81,9 @@ export default function Home() {
     enabled: !!glossaryTerm,
   });
 
-  const handleFileUpload = (file: File) => {
-    uploadMutation.mutate(file);
-  };
-
   const handleRunAnalysis = () => {
-    if (!selectedScripture) {
-      toast({
-        title: "No scripture selected",
-        description: "Please select a scripture file to analyze.",
-        variant: "destructive",
-      });
-      return;
-    }
-    
     setIsAnalyzing(true);
     analysisMutation.mutate({ 
-      scriptureId: selectedScripture, 
       searchTerm: searchTerm || undefined 
     });
   };
@@ -147,8 +91,6 @@ export default function Home() {
   const handleGlossaryClick = (term: string) => {
     setGlossaryTerm(term);
   };
-
-  const selectedFile = scriptureFiles.find(f => f.id === selectedScripture);
 
   return (
     <div className="min-h-screen bg-background">
@@ -178,62 +120,6 @@ export default function Home() {
           
           {/* Controls Section */}
           <div className="space-y-4 sm:space-y-6">
-            
-            {/* File Upload Section */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <Upload className="h-5 w-5 text-primary mr-2" />
-                  Upload Scripture Files
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <UploadZone 
-                  onFileUpload={handleFileUpload}
-                  isUploading={uploadMutation.isPending}
-                />
-                {uploadMutation.isSuccess && (
-                  <div className="mt-4 flex items-center text-sm text-green-600">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                    File uploaded successfully
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-
-            {/* Scripture Selection */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <Book className="h-5 w-5 text-primary mr-2" />
-                  Select Scripture
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <Select 
-                  value={selectedScripture} 
-                  onValueChange={setSelectedScripture}
-                  data-testid="select-scripture"
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Choose a scripture..." />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {scriptureFiles.length > 0 ? (
-                      scriptureFiles.map((file) => (
-                        <SelectItem key={file.id} value={file.id}>
-                          {file.originalName}
-                        </SelectItem>
-                      ))
-                    ) : (
-                      <SelectItem value="no-files" disabled>
-                        No scripture files uploaded yet
-                      </SelectItem>
-                    )}
-                  </SelectContent>
-                </Select>
-              </CardContent>
-            </Card>
 
             {/* Search Section */}
             <Card>
@@ -269,7 +155,7 @@ export default function Home() {
                 <Button 
                   onClick={handleRunAnalysis}
                   className="w-full text-base py-3 sm:py-2 sm:text-sm"
-                  disabled={!selectedScripture || isAnalyzing}
+                  disabled={isAnalyzing}
                   data-testid="button-analyze"
                 >
                   {isAnalyzing ? (
@@ -381,7 +267,7 @@ export default function Home() {
                 <CardContent>
                   <WordCloud 
                     imageData={currentAnalysis.wordCloudData}
-                    scriptureTitle={selectedFile?.originalName || ""}
+                    scriptureTitle="Scripture Files"
                   />
                 </CardContent>
               </Card>
@@ -455,15 +341,14 @@ export default function Home() {
               <div>
                 <h3 className="font-semibold text-foreground mb-2">What is Scripture Analyzer?</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Scripture Analyzer is a powerful tool for analyzing sacred texts. Upload scripture files, search for specific words, and gain insights through word frequency analysis and visual word clouds.
+                  Scripture Analyzer is a powerful tool for analyzing sacred texts from cloud storage. The app automatically fetches text files from your storage and provides insights through word frequency analysis and visual word clouds.
                 </p>
               </div>
               
               <div>
                 <h3 className="font-semibold text-foreground mb-2">How to Use</h3>
                 <ul className="text-sm text-muted-foreground space-y-2 list-disc list-inside">
-                  <li>Upload a scripture file (ZIP format)</li>
-                  <li>Select the uploaded scripture from the dropdown</li>
+                  <li>Make sure your text files are uploaded to your cloud storage</li>
                   <li>Optionally enter a word to search for in the text</li>
                   <li>Click "Run Analysis" to generate insights</li>
                   <li>View word clouds, frequency charts, and search results</li>
