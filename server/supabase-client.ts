@@ -9,8 +9,10 @@ if (!supabaseUrl || !supabaseServiceKey) {
 
 export const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-export async function fetchTextFilesFromStorage(bucketName: string = 'scripture-files'): Promise<{ name: string; content: string }[]> {
+export async function fetchTextFilesFromStorage(bucketName: string = 'text files'): Promise<{ name: string; content: string }[]> {
   try {
+    console.log(`Attempting to fetch files from bucket: "${bucketName}"`);
+    
     // List all files in the bucket
     const { data: files, error: listError } = await supabase.storage
       .from(bucketName)
@@ -21,12 +23,15 @@ export async function fetchTextFilesFromStorage(bucketName: string = 'scripture-
       throw new Error(`Failed to list files: ${listError.message}`);
     }
 
+    console.log(`Found ${files?.length || 0} files in bucket`);
+
     if (!files || files.length === 0) {
       return [];
     }
 
     // Filter for txt files only
     const txtFiles = files.filter(file => file.name.endsWith('.txt'));
+    console.log(`Found ${txtFiles.length} .txt files:`, txtFiles.map(f => f.name));
 
     // Download each txt file
     const fileContents: { name: string; content: string }[] = [];
