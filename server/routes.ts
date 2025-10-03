@@ -1,66 +1,23 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import multer from "multer";
 import { spawn } from "child_process";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { z } from "zod";
+import { fetchTextFilesFromStorage } from "./supabase-client";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const upload = multer({ 
-  dest: path.join(__dirname, "../uploads/"),
-  limits: { fileSize: 50 * 1024 * 1024 }, // 50MB limit
-  fileFilter: (req, file, cb) => {
-    if (file.mimetype === 'application/zip' || file.originalname.endsWith('.zip')) {
-      cb(null, true);
-    } else {
-      cb(new Error('Only ZIP files are allowed'), false);
-    }
-  }
-});
-
 export async function registerRoutes(app: Express): Promise<Server> {
   
-  // Upload scripture ZIP file
-  app.post("/api/upload", upload.single("file"), async (req, res) => {
-    try {
-      if (!req.file) {
-        return res.status(400).json({ error: "No file uploaded" });
-      }
-
-      const scriptureFile = await storage.createScriptureFile({
-        filename: req.file.filename,
-        originalName: req.file.originalname,
-      });
-
-      res.json(scriptureFile);
-    } catch (error) {
-      console.error("Upload error:", error);
-      res.status(500).json({ error: "Failed to upload file" });
-    }
-  });
-
-  // Get all uploaded scripture files
-  app.get("/api/scriptures", async (req, res) => {
-    try {
-      const files = await storage.getScriptureFiles();
-      res.json(files);
-    } catch (error) {
-      console.error("Get scriptures error:", error);
-      res.status(500).json({ error: "Failed to get scripture files" });
-    }
-  });
-
-  // Analyze scripture file
+  // Analyze files from Supabase storage
   app.post("/api/analyze", async (req, res) => {
     try {
       // Validate request body
       const analyzeSchema = z.object({
-        scriptureId: z.string().min(1, "Scripture ID is required"),
         searchTerm: z.string().optional(),
       });
       
@@ -72,14 +29,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
       
-      const { scriptureId, searchTerm } = validation.data;
+      const { searchTerm } = validation.data;
 
-      const scriptureFile = await storage.getScriptureFile(scriptureId);
-      if (!scriptureFile) {
-        return res.status(404).json({ error: "Scripture file not found" });
+      // Fetch all txt files from Supabase
+      const files = await fetchTextFilesFromStorage();
+      
+      if (!files || files.length === 0) {
+        return res.status(404).json({ error: "No text files found in Supabase storage" });
       }
 
-      const filePath = path.join(__dirname, "../uploads", scriptureFile.filename);
+      // Combine all file contents
+      const combinedContent = files.map(f => f.content).join('\n\n');
+      
+      // Create a temporary file for processing
+      const tempDir = path.join(__dirname, "../temp");
+      if (!fs.existsSync(tempDir)) {
+        fs.mkdirSync(tempDir, { recursive: true });
+      }
+
+      const tempFilePath = path.join(tempDir, `combined_${Date.now()}.txt`);
+      fs.writeFileSync(tempFilePath, combinedContent, 'utf-8');
+
       const outputDir = path.join(__dirname, "../analysis-output");
       
       // Ensure output directory exists
@@ -93,7 +63,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const pythonScript = path.join(__dirname, "python-analyzer.py");
       const python = spawn("python3", [
         pythonScript,
-        filePath,
+        tempFilePath,
         outputDir,
         searchTerm || ""
       ]);
@@ -111,6 +81,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       python.on("close", async (code) => {
         const processingTime = `${(Date.now() - startTime) / 1000}s`;
+
+        // Clean up temp file
+        try {
+          if (fs.existsSync(tempFilePath)) {
+            fs.unlinkSync(tempFilePath);
+          }
+        } catch (cleanupError) {
+          console.error("Error cleaning up temp file:", cleanupError);
+        }
 
         if (code !== 0) {
           console.error("Python script error:", errorData);
@@ -144,7 +123,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           
           const validatedResult = validationResult.data;
           const analysisResult = await storage.createAnalysisResult({
-            scriptureId,
+            scriptureId: "supabase-files",
             searchTerm: searchTerm || null,
             topWords: validatedResult.topWords,
             totalWords: validatedResult.totalWords,
@@ -164,18 +143,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Analysis error:", error);
       res.status(500).json({ error: "Failed to start analysis" });
-    }
-  });
-
-  // Get analysis results for a scripture
-  app.get("/api/scriptures/:id/analyses", async (req, res) => {
-    try {
-      const { id } = req.params;
-      const results = await storage.getAnalysisResultsByScripture(id);
-      res.json(results);
-    } catch (error) {
-      console.error("Get analyses error:", error);
-      res.status(500).json({ error: "Failed to get analysis results" });
     }
   });
 
