@@ -25,11 +25,12 @@ interface AnalysisResult {
   id: string;
   scriptureId: string;
   searchTerm: string | null;
+  scriptureNames: string[];
   topWords: Array<{word: string, count: number}>;
   totalWords: number;
   uniqueWords: number;
   wordCloudData: string;
-  searchResults: Array<{text: string, reference: string}> | null;
+  searchResults: Array<{text: string, reference: string, scripture: string}> | null;
   processingTime: string;
 }
 
@@ -242,6 +243,25 @@ export default function Home() {
                       <div className="text-sm text-muted-foreground">Processing Time</div>
                     </div>
                   </div>
+                  
+                  {currentAnalysis.scriptureNames && currentAnalysis.scriptureNames.length > 0 && (
+                    <div className="mt-4 pt-4 border-t border-border">
+                      <div className="text-sm font-semibold text-muted-foreground mb-2">
+                        Scriptures Analyzed ({currentAnalysis.scriptureNames.length}):
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {currentAnalysis.scriptureNames.map((scripture, index) => (
+                          <span 
+                            key={index}
+                            className="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium"
+                            data-testid={`scripture-name-${index}`}
+                          >
+                            {scripture}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             )}

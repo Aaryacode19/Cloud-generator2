@@ -14,11 +14,12 @@ export const analysisResults = pgTable("analysis_results", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   scriptureId: varchar("scripture_id").references(() => scriptureFiles.id).notNull(),
   searchTerm: text("search_term"),
+  scriptureNames: json("scripture_names").$type<Array<string>>().notNull(),
   topWords: json("top_words").$type<Array<{word: string, count: number}>>().notNull(),
   totalWords: integer("total_words").notNull(),
   uniqueWords: integer("unique_words").notNull(),
   wordCloudData: text("word_cloud_data"),
-  searchResults: json("search_results").$type<Array<{text: string, reference: string}>>(),
+  searchResults: json("search_results").$type<Array<{text: string, reference: string, scripture: string}>>(),
   processingTime: text("processing_time"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });

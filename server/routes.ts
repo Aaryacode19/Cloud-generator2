@@ -38,8 +38,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: "No text files found in Supabase storage" });
       }
 
-      // Combine all file contents
-      const combinedContent = files.map(f => f.content).join('\n\n');
+      // Combine all file contents with scripture markers
+      const combinedContent = files.map(f => 
+        `=== SCRIPTURE: ${f.name} ===\n${f.content}`
+      ).join('\n\n');
       
       // Create a temporary file for processing
       const tempDir = path.join(__dirname, "../temp");
@@ -102,11 +104,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
           
           // Validate Python result structure
           const resultSchema = z.object({
+            scriptureNames: z.array(z.string()),
             topWords: z.array(z.object({ word: z.string(), count: z.number() })),
             totalWords: z.number(),
             uniqueWords: z.number(),
             wordCloudData: z.string(),
-            searchResults: z.array(z.object({ text: z.string(), reference: z.string() })).nullable().optional(),
+            searchResults: z.array(z.object({ text: z.string(), reference: z.string(), scripture: z.string() })).nullable().optional(),
             error: z.string().optional()
           });
           
@@ -125,6 +128,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const analysisResult = await storage.createAnalysisResult({
             scriptureId: "supabase-files",
             searchTerm: searchTerm || null,
+            scriptureNames: validatedResult.scriptureNames,
             topWords: validatedResult.topWords,
             totalWords: validatedResult.totalWords,
             uniqueWords: validatedResult.uniqueWords,

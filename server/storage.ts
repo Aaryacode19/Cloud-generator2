@@ -50,9 +50,16 @@ export class MemStorage implements IStorage {
   async createAnalysisResult(insertResult: InsertAnalysisResult): Promise<AnalysisResult> {
     const id = randomUUID();
     const result: AnalysisResult = { 
-      ...insertResult,
-      searchTerm: insertResult.searchTerm ?? null,
       id,
+      scriptureId: insertResult.scriptureId,
+      searchTerm: insertResult.searchTerm ?? null,
+      scriptureNames: insertResult.scriptureNames as string[],
+      topWords: insertResult.topWords as Array<{word: string, count: number}>,
+      totalWords: insertResult.totalWords,
+      uniqueWords: insertResult.uniqueWords,
+      wordCloudData: insertResult.wordCloudData ?? null,
+      searchResults: (insertResult.searchResults as Array<{text: string, reference: string, scripture: string}> | undefined) ?? null,
+      processingTime: insertResult.processingTime ?? null,
       createdAt: new Date()
     };
     this.analysisResults.set(id, result);

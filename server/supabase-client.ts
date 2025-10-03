@@ -1,20 +1,36 @@
 import { createClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
 
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_KEY;
+let supabaseInstance: SupabaseClient | null = null;
 
-if (!supabaseUrl || !supabaseServiceKey) {
-  throw new Error('Missing Supabase credentials. Please set SUPABASE_URL and SUPABASE_SERVICE_KEY environment variables.');
+function getSupabaseClient(): SupabaseClient {
+  if (!supabaseInstance) {
+    const supabaseUrl = process.env.SUPABASE_URL;
+    const supabaseServiceKey = process.env.SUPABASE_SERVICE_KEY;
+
+    if (!supabaseUrl || !supabaseServiceKey) {
+      throw new Error('Missing Supabase credentials. Please set SUPABASE_URL and SUPABASE_SERVICE_KEY environment variables.');
+    }
+
+    supabaseInstance = createClient(supabaseUrl, supabaseServiceKey);
+  }
+  return supabaseInstance;
 }
 
-export const supabase = createClient(supabaseUrl, supabaseServiceKey);
+export const supabase = new Proxy({} as SupabaseClient, {
+  get(_target, prop) {
+    return getSupabaseClient()[prop as keyof SupabaseClient];
+  }
+});
 
 export async function fetchTextFilesFromStorage(bucketName: string = 'text files'): Promise<{ name: string; content: string }[]> {
   try {
     console.log(`Attempting to fetch files from bucket: "${bucketName}"`);
     
+    const client = getSupabaseClient();
+    
     // List all files in the bucket
-    const { data: files, error: listError } = await supabase.storage
+    const { data: files, error: listError } = await client.storage
       .from(bucketName)
       .list();
 
@@ -37,7 +53,7 @@ export async function fetchTextFilesFromStorage(bucketName: string = 'text files
     const fileContents: { name: string; content: string }[] = [];
     
     for (const file of txtFiles) {
-      const { data, error: downloadError } = await supabase.storage
+      const { data, error: downloadError } = await client.storage
         .from(bucketName)
         .download(file.name);
 

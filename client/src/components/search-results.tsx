@@ -7,6 +7,7 @@ import { Search, ChevronDown, BookOpen } from "lucide-react";
 interface SearchResult {
   text: string;
   reference: string;
+  scripture: string;
 }
 
 interface SearchResultsProps {
@@ -120,8 +121,10 @@ export function SearchResults({ searchTerm, results }: SearchResultsProps) {
                 <p className="text-sm text-foreground leading-relaxed">
                   {highlightTerm(result.text, searchTerm)}
                 </p>
-                <div className="mt-2 text-xs text-muted-foreground">
-                  {result.reference}
+                <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground">
+                  <span className="font-medium text-primary">{result.scripture}</span>
+                  <span>•</span>
+                  <span>{result.reference}</span>
                 </div>
               </div>
             ))}

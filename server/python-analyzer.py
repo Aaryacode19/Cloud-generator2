@@ -27,6 +27,14 @@ def analyze_text_file(file_path, search_word=""):
     with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
         raw = f.read()
     
+    # Extract scripture names from markers
+    scripture_names = []
+    scripture_marker_pattern = r'={3,}\s*SCRIPTURE:\s*(.+?)\s*={3,}'
+    for match in re.finditer(scripture_marker_pattern, raw):
+        scripture_name = match.group(1).strip()
+        if scripture_name not in scripture_names:
+            scripture_names.append(scripture_name)
+    
     # Remove Gutenberg boilerplate if present
     if "*** START" in raw:
         raw = raw.split("*** START")[-1]
@@ -61,19 +69,29 @@ def analyze_text_file(file_path, search_word=""):
     search_results = []
     if search_word:
         lines = raw.splitlines()
+        current_scripture = scripture_names[0] if scripture_names else "Unknown"
+        
         for i, line in enumerate(lines):
+            # Check if this line is a scripture marker
+            marker_match = re.match(scripture_marker_pattern, line)
+            if marker_match:
+                current_scripture = marker_match.group(1).strip()
+                continue
+            
             if search_word.lower() in line.lower():
                 # Clean up the line
                 clean_line = re.sub(r'\s+', ' ', line.strip())
                 if clean_line and len(clean_line) > 10:  # Skip very short lines
                     search_results.append({
                         "text": clean_line,
-                        "reference": f"Line {i+1}"
+                        "reference": f"Line {i+1}",
+                        "scripture": current_scripture
                     })
                 if len(search_results) >= 10:  # Limit to 10 results
                     break
     
     return {
+        "scriptureNames": scripture_names if scripture_names else ["Combined Scriptures"],
         "topWords": top_words,
         "totalWords": len(word_tokenize(raw)),
         "uniqueWords": len(set(tokens)),
