@@ -25,6 +25,15 @@ export const supabase = new Proxy({} as SupabaseClient, {
 
 export async function fetchTextFilesFromStorage(bucketName: string = 'text files'): Promise<{ name: string; content: string }[]> {
   try {
+    // Check if Supabase credentials are available
+    const supabaseUrl = process.env.SUPABASE_URL;
+    const supabaseServiceKey = process.env.SUPABASE_SERVICE_KEY;
+    
+    if (!supabaseUrl || !supabaseServiceKey) {
+      console.log('Supabase credentials not available, skipping Supabase storage');
+      return [];
+    }
+    
     console.log(`Attempting to fetch files from bucket: "${bucketName}"`);
     
     const client = getSupabaseClient();
@@ -74,6 +83,6 @@ export async function fetchTextFilesFromStorage(bucketName: string = 'text files
     return fileContents;
   } catch (error) {
     console.error('Error fetching files from Supabase:', error);
-    throw error;
+    return [];
   }
 }

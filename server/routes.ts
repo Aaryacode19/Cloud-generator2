@@ -11,6 +11,38 @@ import { fetchTextFilesFromStorage } from "./supabase-client";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+async function fetchLocalTextFiles(): Promise<{ name: string; content: string }[]> {
+  const uploadsDir = path.join(__dirname, "../uploads");
+  
+  if (!fs.existsSync(uploadsDir)) {
+    console.log("No uploads directory found");
+    return [];
+  }
+  
+  const files = fs.readdirSync(uploadsDir);
+  const textFiles: { name: string; content: string }[] = [];
+  
+  for (const file of files) {
+    const filePath = path.join(uploadsDir, file);
+    const stats = fs.statSync(filePath);
+    
+    if (stats.isFile()) {
+      try {
+        const content = fs.readFileSync(filePath, 'utf-8');
+        textFiles.push({
+          name: file,
+          content
+        });
+      } catch (error) {
+        console.error(`Error reading file ${file}:`, error);
+      }
+    }
+  }
+  
+  console.log(`Found ${textFiles.length} local files`);
+  return textFiles;
+}
+
 export async function registerRoutes(app: Express): Promise<Server> {
   
   // Analyze files from Supabase storage
@@ -31,11 +63,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       const { searchTerm } = validation.data;
 
-      // Fetch all txt files from Supabase
-      const files = await fetchTextFilesFromStorage();
+      // Try to fetch from Supabase first, then fall back to local files
+      let files = await fetchTextFilesFromStorage();
       
       if (!files || files.length === 0) {
-        return res.status(404).json({ error: "No text files found in Supabase storage" });
+        console.log("No files from Supabase, trying local uploads");
+        files = await fetchLocalTextFiles();
+      }
+      
+      if (!files || files.length === 0) {
+        return res.status(404).json({ error: "No text files found. Please upload files to analyze." });
       }
 
       // Combine all file contents with scripture markers
