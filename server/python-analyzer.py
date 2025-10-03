@@ -22,36 +22,7 @@ try:
 except:
     pass
 
-def extract_and_analyze(zip_path, output_dir, search_word=""):
-    # Extract ZIP file safely
-    extract_dir = os.path.join(output_dir, "extracted")
-    if not os.path.exists(extract_dir):
-        os.makedirs(extract_dir)
-    
-    with zipfile.ZipFile(zip_path, 'r') as zip_ref:
-        # Safe extraction to prevent zip slip attacks
-        for member in zip_ref.infolist():
-            # Sanitize file path
-            if os.path.isabs(member.filename) or ".." in member.filename:
-                continue  # Skip dangerous paths
-            # Limit file size to prevent zip bombs
-            if member.file_size > 100 * 1024 * 1024:  # 100MB per file
-                continue
-            zip_ref.extract(member, extract_dir)
-    
-    # Find all txt files
-    files = []
-    for root, _, filenames in os.walk(extract_dir):
-        for f in filenames:
-            if f.endswith(".txt"):
-                files.append(os.path.join(root, f))
-    
-    if not files:
-        return {"error": "No .txt files found in the zip"}
-    
-    # For now, analyze the first text file found
-    file_path = files[0]
-    
+def analyze_text_file(file_path, search_word=""):
     # Read and preprocess text
     with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
         raw = f.read()
@@ -115,15 +86,15 @@ def main():
         print(json.dumps({"error": "Missing required arguments"}))
         sys.exit(1)
     
-    zip_path = sys.argv[1]
+    file_path = sys.argv[1]
     output_dir = sys.argv[2]
     search_word = sys.argv[3] if len(sys.argv) > 3 else ""
     
     try:
-        result = extract_and_analyze(zip_path, output_dir, search_word)
+        result = analyze_text_file(file_path, search_word)
         print(json.dumps(result))
     except Exception as e:
-        print(json.dumps({"error": str(e)}))
+        print(json.dumps({"error": str(e)}), file=sys.stderr)
         sys.exit(1)
 
 if __name__ == "__main__":
