@@ -15,7 +15,6 @@ import {
   Search, 
   BarChart3, 
   Play, 
-  Download, 
   HelpCircle,
   Cloud,
   List
@@ -272,20 +271,10 @@ export default function Home() {
             {currentAnalysis && showWordCloud && (
               <Card className="glass-card fade-in transition-all duration-300">
                 <CardHeader className="pb-3">
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="flex items-center text-navy font-serif font-light text-lg">
-                      <Cloud className="h-4 w-4 text-azure mr-2" />
-                      Word Cloud Visualization
-                    </CardTitle>
-                    <Button 
-                      variant="ghost" 
-                      size="sm"
-                      className="text-steel hover:text-azure"
-                      data-testid="button-download-wordcloud"
-                    >
-                      <Download className="h-4 w-4" />
-                    </Button>
-                  </div>
+                  <CardTitle className="flex items-center text-navy font-serif font-light text-lg">
+                    <Cloud className="h-4 w-4 text-azure mr-2" />
+                    Word Cloud Visualization
+                  </CardTitle>
                 </CardHeader>
                 <CardContent className="pt-0">
                   <WordCloud 
