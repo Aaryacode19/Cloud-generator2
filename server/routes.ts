@@ -75,6 +75,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: "No text files found. Please upload files to analyze." });
       }
 
+      // Filter files based on search term if provided
+      if (searchTerm && searchTerm.trim() !== "") {
+        const searchLower = searchTerm.toLowerCase();
+        const matchingFiles = files.filter(file => 
+          file.content.toLowerCase().includes(searchLower)
+        );
+        
+        if (matchingFiles.length === 0) {
+          return res.status(404).json({ 
+            error: `No files found containing the search term "${searchTerm}". Please try a different search term or run analysis without a search term.` 
+          });
+        }
+        
+        console.log(`Filtered to ${matchingFiles.length} files containing "${searchTerm}"`);
+        files = matchingFiles;
+      }
+
       // Combine all file contents with scripture markers
       const combinedContent = files.map(f => 
         `=== SCRIPTURE: ${f.name} ===\n${f.content}`
