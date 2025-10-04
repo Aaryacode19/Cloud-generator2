@@ -29,8 +29,14 @@ COPY . .
 # Build the application
 RUN npm run build
 
+# Verify build output exists
+RUN ls -la dist/
+
 # Expose the port
 EXPOSE 10000
 
+# Set NODE_ENV
+ENV NODE_ENV=production
+
 # Start the application
-CMD ["npm", "start"]
+CMD ["node", "dist/index.js"]

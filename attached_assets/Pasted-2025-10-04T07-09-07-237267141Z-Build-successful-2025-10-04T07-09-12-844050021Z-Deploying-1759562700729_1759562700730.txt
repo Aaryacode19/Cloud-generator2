@@ -1,0 +1,50 @@
+2025-10-04T07:09:07.237267141Z ==> Build successful 🎉
+2025-10-04T07:09:12.844050021Z ==> Deploying...
+2025-10-04T07:09:49.335976251Z ==> Running 'npm start'
+2025-10-04T07:09:50.343519878Z 
+2025-10-04T07:09:50.343543029Z > rest-express@1.0.0 start
+2025-10-04T07:09:50.343548189Z > NODE_ENV=production node dist/index.js
+2025-10-04T07:09:50.343550769Z 
+2025-10-04T07:09:50.543059244Z node:internal/modules/cjs/loader:1404
+2025-10-04T07:09:50.543074034Z   throw err;
+2025-10-04T07:09:50.543076904Z   ^
+2025-10-04T07:09:50.543079064Z 
+2025-10-04T07:09:50.543081915Z Error: Cannot find module '/opt/render/project/src/dist/index.js'
+2025-10-04T07:09:50.543084135Z     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+2025-10-04T07:09:50.543086585Z     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+2025-10-04T07:09:50.543089125Z     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+2025-10-04T07:09:50.543091995Z     at Function._load (node:internal/modules/cjs/loader:1211:37)
+2025-10-04T07:09:50.543094435Z     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+2025-10-04T07:09:50.543096715Z     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+2025-10-04T07:09:50.543099545Z     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+2025-10-04T07:09:50.543103155Z     at node:internal/main/run_main_module:36:49 {
+2025-10-04T07:09:50.543106465Z   code: 'MODULE_NOT_FOUND',
+2025-10-04T07:09:50.543109475Z   requireStack: []
+2025-10-04T07:09:50.543111845Z }
+2025-10-04T07:09:50.543113855Z 
+2025-10-04T07:09:50.543128406Z Node.js v22.16.0
+2025-10-04T07:09:57.620548052Z ==> Exited with status 1
+2025-10-04T07:09:57.637164Z ==> Common ways to troubleshoot your deploy: https://render.com/docs/troubleshooting-deploys
+2025-10-04T07:10:02.923167728Z ==> Running 'npm start'
+2025-10-04T07:10:03.919200569Z 
+2025-10-04T07:10:03.91924117Z > rest-express@1.0.0 start
+2025-10-04T07:10:03.919246391Z > NODE_ENV=production node dist/index.js
+2025-10-04T07:10:03.919248791Z 
+2025-10-04T07:10:04.119086184Z node:internal/modules/cjs/loader:1404
+2025-10-04T07:10:04.119114145Z   throw err;
+2025-10-04T07:10:04.119124705Z   ^
+2025-10-04T07:10:04.119127245Z 
+2025-10-04T07:10:04.119129945Z Error: Cannot find module '/opt/render/project/src/dist/index.js'
+2025-10-04T07:10:04.119132035Z     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+2025-10-04T07:10:04.119134416Z     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+2025-10-04T07:10:04.119136525Z     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+2025-10-04T07:10:04.119139245Z     at Function._load (node:internal/modules/cjs/loader:1211:37)
+2025-10-04T07:10:04.119141265Z     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+2025-10-04T07:10:04.119143286Z     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+2025-10-04T07:10:04.119145996Z     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+2025-10-04T07:10:04.119149656Z     at node:internal/main/run_main_module:36:49 {
+2025-10-04T07:10:04.119152366Z   code: 'MODULE_NOT_FOUND',
+2025-10-04T07:10:04.119155306Z   requireStack: []
+2025-10-04T07:10:04.119157406Z }
+2025-10-04T07:10:04.119159326Z 
+2025-10-04T07:10:04.119161276Z Node.js v22.16.0
