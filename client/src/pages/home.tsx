@@ -96,7 +96,7 @@ export default function Home() {
   return (
     <div className="min-h-screen relative z-10">
       {/* Header */}
-      <header className="sticky top-0 z-40 curved-header-3d mt-4">
+      <header className="sticky top-0 z-40 curved-header-3d mt-4 mx-4 sm:mx-6 lg:mx-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center space-x-2">
