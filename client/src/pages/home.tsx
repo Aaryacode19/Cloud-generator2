@@ -96,11 +96,11 @@ export default function Home() {
   return (
     <div className="min-h-screen relative z-10">
       {/* Header */}
-      <header className="glass-card border-b border-soft sticky top-0 z-40 backdrop-blur-xl shadow-soft">
+      <header className="glass-card border-soft sticky top-0 z-40 backdrop-blur-xl shadow-soft rounded-b-[3rem]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-14">
             <div className="flex items-center space-x-2">
-              <h1 className="text-2xl font-serif font-light text-navy soft-glow tracking-wide">
+              <h1 className="text-xl sm:text-2xl font-serif font-light text-navy soft-glow tracking-wide">
                 Scripture Analyzer
               </h1>
             </div>
@@ -117,22 +117,22 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+      <div className="max-w-6xl mx-auto px-3 sm:px-4 lg:px-6 py-3 sm:py-4">
         {/* Centered layout */}
-        <div className="space-y-6 lg:space-y-8">
+        <div className="space-y-3 sm:space-y-4">
           
           {/* Controls Section */}
-          <div className="space-y-4 sm:space-y-6">
+          <div className="space-y-3">
 
             {/* Search Section */}
             <Card className="glass-card fade-in transition-all duration-300">
-              <CardHeader>
-                <CardTitle className="flex items-center text-navy font-serif font-light text-xl">
-                  <Search className="h-5 w-5 mr-3 text-azure" />
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center text-navy font-serif font-light text-lg">
+                  <Search className="h-4 w-4 mr-2 text-azure" />
                   Word Search
                 </CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="pt-0">
                 <div className="relative">
                   <Input
                     placeholder="Enter word to search..."
@@ -148,16 +148,16 @@ export default function Home() {
 
             {/* Analysis Controls */}
             <Card className="glass-card fade-in transition-all duration-300" style={{ animationDelay: '0.1s' }}>
-              <CardHeader>
-                <CardTitle className="flex items-center text-navy font-serif font-light text-xl">
-                  <BarChart3 className="h-5 w-5 mr-3 text-azure" />
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center text-navy font-serif font-light text-lg">
+                  <BarChart3 className="h-4 w-4 mr-2 text-azure" />
                   Analysis Options
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-5">
+              <CardContent className="space-y-3 pt-0">
                 <Button 
                   onClick={handleRunAnalysis}
-                  className="w-full py-6 elegant-button bg-gradient-to-r from-blue-400 to-blue-300 hover:from-blue-500 hover:to-blue-400 text-white font-light tracking-wide text-base shadow-soft-lg"
+                  className="w-full py-5 elegant-button bg-gradient-to-r from-blue-400 to-blue-300 hover:from-blue-500 hover:to-blue-400 text-white font-light tracking-wide text-sm shadow-soft-lg"
                   disabled={isAnalyzing}
                   data-testid="button-analyze"
                 >
@@ -174,7 +174,7 @@ export default function Home() {
                   )}
                 </Button>
                 
-                <div className="space-y-3 p-4 bg-white/40 rounded-2xl border border-soft">
+                <div className="space-y-2 p-3 bg-white/40 rounded-2xl border border-soft">
                   <div className="flex items-center space-x-3 hover:bg-white/50 p-2 rounded-xl transition-colors cursor-pointer">
                     <Checkbox 
                       id="wordcloud" 
@@ -208,54 +208,54 @@ export default function Home() {
           </div>
 
           {/* Main Content Area */}
-          <div className="space-y-4 sm:space-y-6">
+          <div className="space-y-3">
 
             {/* Analysis Status */}
             {currentAnalysis && (
               <Card className="glass-card fade-in transition-all duration-300">
-                <CardHeader>
+                <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-navy font-serif font-light text-xl">Analysis Status</CardTitle>
+                    <CardTitle className="text-navy font-serif font-light text-lg">Analysis Status</CardTitle>
                     <span 
-                      className="px-4 py-1.5 bg-gradient-to-r from-blue-200 to-blue-100 text-navy rounded-full text-xs font-light tracking-wide shadow-soft"
+                      className="px-3 py-1 bg-gradient-to-r from-blue-200 to-blue-100 text-navy rounded-full text-xs font-light tracking-wide shadow-soft"
                       data-testid="status-complete"
                     >
                       ✓ Complete
                     </span>
                   </div>
                 </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="text-center p-5 bg-white/50 rounded-2xl border border-soft hover:bg-white/60 transition-all duration-300 hover:shadow-soft">
-                      <div className="text-3xl font-serif font-light text-azure soft-glow" data-testid="text-total-words">
+                <CardContent className="pt-0">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div className="text-center p-3 bg-white/50 rounded-2xl border border-soft hover:bg-white/60 transition-all duration-300 hover:shadow-soft">
+                      <div className="text-2xl font-serif font-light text-azure soft-glow" data-testid="text-total-words">
                         {currentAnalysis.totalWords.toLocaleString()}
                       </div>
-                      <div className="text-xs text-steel font-light tracking-wider mt-2 uppercase">Total Words</div>
+                      <div className="text-xs text-steel font-light tracking-wider mt-1 uppercase">Total Words</div>
                     </div>
-                    <div className="text-center p-5 bg-white/50 rounded-2xl border border-soft hover:bg-white/60 transition-all duration-300 hover:shadow-soft">
-                      <div className="text-3xl font-serif font-light text-azure soft-glow" data-testid="text-unique-words">
+                    <div className="text-center p-3 bg-white/50 rounded-2xl border border-soft hover:bg-white/60 transition-all duration-300 hover:shadow-soft">
+                      <div className="text-2xl font-serif font-light text-azure soft-glow" data-testid="text-unique-words">
                         {currentAnalysis.uniqueWords.toLocaleString()}
                       </div>
-                      <div className="text-xs text-steel font-light tracking-wider mt-2 uppercase">Unique Words</div>
+                      <div className="text-xs text-steel font-light tracking-wider mt-1 uppercase">Unique Words</div>
                     </div>
-                    <div className="text-center p-5 bg-white/50 rounded-2xl border border-soft hover:bg-white/60 transition-all duration-300 hover:shadow-soft">
-                      <div className="text-3xl font-serif font-light text-azure soft-glow" data-testid="text-processing-time">
+                    <div className="text-center p-3 bg-white/50 rounded-2xl border border-soft hover:bg-white/60 transition-all duration-300 hover:shadow-soft">
+                      <div className="text-2xl font-serif font-light text-azure soft-glow" data-testid="text-processing-time">
                         {currentAnalysis.processingTime}
                       </div>
-                      <div className="text-xs text-steel font-light tracking-wider mt-2 uppercase">Processing Time</div>
+                      <div className="text-xs text-steel font-light tracking-wider mt-1 uppercase">Processing Time</div>
                     </div>
                   </div>
                   
                   {currentAnalysis.scriptureNames && currentAnalysis.scriptureNames.length > 0 && (
-                    <div className="mt-5 pt-5 border-t border-soft">
-                      <div className="text-sm font-light text-steel mb-3 tracking-wide">
+                    <div className="mt-3 pt-3 border-t border-soft">
+                      <div className="text-xs font-light text-steel mb-2 tracking-wide">
                         Scriptures Analyzed ({currentAnalysis.scriptureNames.length})
                       </div>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-1.5">
                         {currentAnalysis.scriptureNames.map((scripture, index) => (
                           <span 
                             key={index}
-                            className="px-3 py-1.5 bg-azure/10 text-azure rounded-full text-xs font-light"
+                            className="px-2.5 py-1 bg-azure/10 text-azure rounded-full text-xs font-light"
                             data-testid={`scripture-name-${index}`}
                           >
                             {scripture}
@@ -271,10 +271,10 @@ export default function Home() {
             {/* Word Cloud Section */}
             {currentAnalysis && showWordCloud && (
               <Card className="glass-card fade-in transition-all duration-300">
-                <CardHeader>
+                <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="flex items-center text-navy font-serif font-light text-xl">
-                      <Cloud className="h-5 w-5 text-azure mr-3" />
+                    <CardTitle className="flex items-center text-navy font-serif font-light text-lg">
+                      <Cloud className="h-4 w-4 text-azure mr-2" />
                       Word Cloud Visualization
                     </CardTitle>
                     <Button 
@@ -287,7 +287,7 @@ export default function Home() {
                     </Button>
                   </div>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="pt-0">
                   <WordCloud 
                     imageData={currentAnalysis.wordCloudData}
                     scriptureTitle="Scripture Files"
@@ -299,13 +299,13 @@ export default function Home() {
             {/* Top Words Frequency */}
             {currentAnalysis && showFrequency && (
               <Card className="glass-card fade-in transition-all duration-300">
-                <CardHeader>
-                  <CardTitle className="flex items-center text-navy font-serif font-light text-xl">
-                    <List className="h-5 w-5 text-azure mr-3" />
+                <CardHeader className="pb-3">
+                  <CardTitle className="flex items-center text-navy font-serif font-light text-lg">
+                    <List className="h-4 w-4 text-azure mr-2" />
                     Top 15 Most Frequent Words
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="pt-0">
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                     {currentAnalysis.topWords.slice(0, 15).map((item, index) => (
                       <div 
@@ -326,13 +326,13 @@ export default function Home() {
             {/* Bar Chart Section */}
             {currentAnalysis && showChart && (
               <Card className="glass-card fade-in transition-all duration-300">
-                <CardHeader>
-                  <CardTitle className="flex items-center text-navy font-serif font-light text-xl">
-                    <BarChart3 className="h-5 w-5 text-azure mr-3" />
+                <CardHeader className="pb-3">
+                  <CardTitle className="flex items-center text-navy font-serif font-light text-lg">
+                    <BarChart3 className="h-4 w-4 text-azure mr-2" />
                     Top 10 Words Bar Chart
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="pt-0">
                   <FrequencyChart data={currentAnalysis.topWords.slice(0, 10)} />
                 </CardContent>
               </Card>
