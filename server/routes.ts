@@ -75,8 +75,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: "No text files found. Please upload files to analyze." });
       }
 
+      console.log(`Total files fetched: ${files.length}`);
+      console.log(`File names: ${files.map(f => f.name).join(', ')}`);
+
       // Filter files based on search term if provided
       if (searchTerm && searchTerm.trim() !== "") {
+        console.log(`Filtering files for search term: "${searchTerm}"`);
         const searchLower = searchTerm.toLowerCase();
         const matchingFiles = files.filter(file => 
           file.content.toLowerCase().includes(searchLower)
@@ -88,8 +92,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
           });
         }
         
-        console.log(`Filtered to ${matchingFiles.length} files containing "${searchTerm}"`);
+        console.log(`Filtered from ${files.length} to ${matchingFiles.length} files containing "${searchTerm}"`);
+        console.log(`Matching files: ${matchingFiles.map(f => f.name).join(', ')}`);
         files = matchingFiles;
+      } else {
+        console.log(`No search term provided, analyzing all ${files.length} files`);
       }
 
       // Combine all file contents with scripture markers
