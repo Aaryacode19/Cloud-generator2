@@ -151,15 +151,18 @@
   /* Curved 3D Header */
   .curved-header-3d {
     background: linear-gradient(180deg, 
-      hsl(220, 30%, 25%) 0%, 
-      hsl(220, 30%, 18%) 100%
+      hsla(0, 0%, 100%, 0.98) 0%, 
+      hsla(210, 30%, 98%, 0.95) 100%
     );
     border-radius: 2rem 2rem 3rem 3rem;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     box-shadow: 
-      0 8px 24px rgba(0, 0, 0, 0.3),
-      0 2px 8px rgba(0, 0, 0, 0.2),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1),
-      inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+      0 8px 24px rgba(147, 197, 253, 0.25),
+      0 4px 12px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -2px 4px rgba(147, 197, 253, 0.15);
+    border: 1px solid hsla(215, 25%, 85%, 0.6);
     position: relative;
   }
 
@@ -170,8 +173,8 @@
     border-radius: 2rem 2rem 3rem 3rem;
     padding: 2px;
     background: linear-gradient(180deg, 
-      rgba(255, 255, 255, 0.15) 0%, 
-      rgba(255, 255, 255, 0.05) 50%,
+      rgba(147, 197, 253, 0.2) 0%, 
+      rgba(147, 197, 253, 0.1) 50%,
       transparent 100%
     );
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);

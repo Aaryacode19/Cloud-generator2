@@ -100,13 +100,13 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center space-x-2">
-              <h1 className="text-xl sm:text-2xl font-serif font-light text-white tracking-wide drop-shadow-lg">
+              <h1 className="text-xl sm:text-2xl font-serif font-light text-navy soft-glow tracking-wide">
                 Scripture Analyzer
               </h1>
             </div>
             <div className="flex items-center space-x-4">
               <button 
-                className="text-white/80 hover:text-white transition-all duration-300"
+                className="text-steel hover:text-azure transition-all duration-300"
                 onClick={() => setShowInfo(!showInfo)}
                 data-testid="button-info"
               >
