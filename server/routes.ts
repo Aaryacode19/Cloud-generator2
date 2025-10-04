@@ -82,6 +82,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (searchTerm && searchTerm.trim() !== "") {
         console.log(`Filtering files for search term: "${searchTerm}"`);
         const searchLower = searchTerm.toLowerCase();
+        
+        // Check each file for the search term and log results
+        const fileMatches = files.map(file => ({
+          name: file.name,
+          contains: file.content.toLowerCase().includes(searchLower)
+        }));
+        
+        console.log('Search results per file:');
+        fileMatches.forEach(fm => {
+          console.log(`  ${fm.name}: ${fm.contains ? 'YES' : 'NO'}`);
+        });
+        
         const matchingFiles = files.filter(file => 
           file.content.toLowerCase().includes(searchLower)
         );
