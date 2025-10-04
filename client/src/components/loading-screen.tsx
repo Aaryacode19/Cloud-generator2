@@ -38,19 +38,19 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
     >
       {/* Soft ambient orbs */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-rose-200/30 rounded-full blur-3xl breathe" style={{ animationDelay: '0s' }} />
-        <div className="absolute bottom-1/3 right-1/4 w-80 h-80 bg-amber-100/25 rounded-full blur-3xl breathe" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-1/2 right-1/3 w-72 h-72 bg-pink-100/20 rounded-full blur-3xl breathe" style={{ animationDelay: '2s' }} />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-200/30 rounded-full blur-3xl breathe" style={{ animationDelay: '0s' }} />
+        <div className="absolute bottom-1/3 right-1/4 w-80 h-80 bg-sky-100/25 rounded-full blur-3xl breathe" style={{ animationDelay: '1s' }} />
+        <div className="absolute top-1/2 right-1/3 w-72 h-72 bg-cyan-100/20 rounded-full blur-3xl breathe" style={{ animationDelay: '2s' }} />
       </div>
 
       {/* Main loading content */}
       <div className="relative z-10 text-center px-6">
         {/* Elegant title */}
         <div className="mb-12 fade-in">
-          <h1 className="text-5xl md:text-7xl font-serif font-light text-mocha soft-glow mb-3 tracking-wide">
+          <h1 className="text-5xl md:text-7xl font-serif font-light text-navy soft-glow mb-3 tracking-wide">
             Scripture
           </h1>
-          <p className="text-lg md:text-xl font-light text-warm-gray tracking-widest uppercase">
+          <p className="text-lg md:text-xl font-light text-steel tracking-widest uppercase">
             Analyzer
           </p>
         </div>
@@ -64,7 +64,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
                 cx="40"
                 cy="40"
                 r="35"
-                stroke="rgba(216, 180, 160, 0.2)"
+                stroke="rgba(147, 197, 253, 0.2)"
                 strokeWidth="2"
                 fill="none"
               />
@@ -83,13 +83,13 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               />
               <defs>
                 <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="hsl(15, 35%, 65%)" />
-                  <stop offset="100%" stopColor="hsl(12, 40%, 75%)" />
+                  <stop offset="0%" stopColor="hsl(210, 50%, 60%)" />
+                  <stop offset="100%" stopColor="hsl(205, 60%, 75%)" />
                 </linearGradient>
               </defs>
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-sm font-light text-warm-gray">
+              <span className="text-sm font-light text-steel">
                 {Math.floor(progress)}%
               </span>
             </div>
@@ -97,15 +97,15 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
         </div>
 
         {/* Loading text */}
-        <p className="text-sm font-light text-warm-gray tracking-wider uppercase fade-in" style={{ animationDelay: '0.4s' }}>
+        <p className="text-sm font-light text-steel tracking-wider uppercase fade-in" style={{ animationDelay: '0.4s' }}>
           Preparing your experience
         </p>
 
         {/* Decorative dots */}
         <div className="mt-6 flex justify-center gap-2 fade-in" style={{ animationDelay: '0.6s' }}>
-          <div className="w-1.5 h-1.5 bg-rose rounded-full breathe" style={{ animationDelay: '0s' }} />
-          <div className="w-1.5 h-1.5 bg-rose rounded-full breathe" style={{ animationDelay: '0.3s' }} />
-          <div className="w-1.5 h-1.5 bg-rose rounded-full breathe" style={{ animationDelay: '0.6s' }} />
+          <div className="w-1.5 h-1.5 bg-azure rounded-full breathe" style={{ animationDelay: '0s' }} />
+          <div className="w-1.5 h-1.5 bg-azure rounded-full breathe" style={{ animationDelay: '0.3s' }} />
+          <div className="w-1.5 h-1.5 bg-azure rounded-full breathe" style={{ animationDelay: '0.6s' }} />
         </div>
       </div>
     </div>
