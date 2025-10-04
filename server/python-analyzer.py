@@ -45,6 +45,9 @@ def analyze_text_file(file_path, search_word=""):
     text = re.sub(r'[^a-z\s]', ' ', text)
     tokens = word_tokenize(text)
     
+    # Calculate total words before filtering
+    total_words = len(tokens)
+    
     # Remove stop words
     stop_words = set(stopwords.words('english'))
     custom_stop = {"thy", "thou", "unto", "thus", "shall", "thee", "said", "one", "would", "also", "may", "even"}
@@ -55,8 +58,8 @@ def analyze_text_file(file_path, search_word=""):
     freq = Counter(tokens)
     top_words = [{"word": word, "count": count} for word, count in freq.most_common(50)]
     
-    # Generate word cloud
-    wc = WordCloud(width=800, height=400, background_color="white", max_words=100)
+    # Generate word cloud (reduced size for faster processing)
+    wc = WordCloud(width=600, height=300, background_color="white", max_words=80)
     wc.generate_from_frequencies(freq)
     
     # Convert word cloud to base64
@@ -93,7 +96,7 @@ def analyze_text_file(file_path, search_word=""):
     return {
         "scriptureNames": scripture_names if scripture_names else ["Combined Scriptures"],
         "topWords": top_words,
-        "totalWords": len(word_tokenize(raw)),
+        "totalWords": total_words,
         "uniqueWords": len(set(tokens)),
         "wordCloudData": f"data:image/png;base64,{word_cloud_data}",
         "searchResults": search_results
