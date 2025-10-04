@@ -227,8 +227,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/glossary/:term", async (req, res) => {
     try {
       const { term } = req.params;
+      const termLower = term.toLowerCase();
       
-      // Built-in glossary data
+      // Built-in glossary data for spiritual/religious terms
       const glossary: Record<string, any> = {
         "om": {
           definition: "Om is the primordial sound and sacred syllable in Hinduism, symbolizing the ultimate reality, Brahman. In the Bhagavad Gita, Krishna declares 'Among words, I am Om,' signifying it as the essence of creation and divine presence.",
@@ -307,12 +308,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       };
 
-      const termInfo = glossary[term.toLowerCase()];
-      if (!termInfo) {
-        return res.status(404).json({ error: "Term not found in glossary" });
+      // Check built-in glossary first
+      const termInfo = glossary[termLower];
+      if (termInfo) {
+        return res.json(termInfo);
       }
 
-      res.json(termInfo);
+      // If not in built-in glossary, try Free Dictionary API
+      try {
+        const dictionaryApiUrl = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(termLower)}`;
+        const response = await fetch(dictionaryApiUrl);
+        
+        if (!response.ok) {
+          return res.status(404).json({ 
+            error: `No definition found for "${term}". Try searching for a different word.` 
+          });
+        }
+
+        const data = await response.json();
+        
+        if (data && data.length > 0) {
+          const entry = data[0];
+          const meaning = entry.meanings?.[0];
+          const definition = meaning?.definitions?.[0];
+          
+          // Format to match our glossary structure
+          const formattedResponse = {
+            definition: definition?.definition || `No definition available for "${term}".`,
+            context: definition?.example ? `Example: "${definition.example}"` : "",
+            relatedTerms: meaning?.synonyms?.slice(0, 4) || [],
+            partOfSpeech: meaning?.partOfSpeech || "",
+            phonetic: entry.phonetic || ""
+          };
+          
+          return res.json(formattedResponse);
+        }
+        
+        return res.status(404).json({ 
+          error: `No definition found for "${term}".` 
+        });
+        
+      } catch (apiError) {
+        console.error("Dictionary API error:", apiError);
+        return res.status(404).json({ 
+          error: `Could not fetch definition for "${term}".` 
+        });
+      }
+      
     } catch (error) {
       console.error("Glossary error:", error);
       res.status(500).json({ error: "Failed to get glossary information" });
