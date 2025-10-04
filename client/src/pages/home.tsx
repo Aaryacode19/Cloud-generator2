@@ -94,17 +94,19 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen relative z-10">
       {/* Header */}
-      <header className="bg-card border-b border-border shadow-sm">
+      <header className="glass-card border-b border-soft sticky top-0 z-40 backdrop-blur-xl shadow-soft">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            <div className="flex items-center space-x-3">
-              <h1 className="text-xl font-bold text-foreground">Scripture Analyzer</h1>
+            <div className="flex items-center space-x-2">
+              <h1 className="text-2xl font-serif font-light text-mocha soft-glow tracking-wide">
+                Scripture Analyzer
+              </h1>
             </div>
             <div className="flex items-center space-x-4">
               <button 
-                className="text-muted-foreground hover:text-foreground transition-colors"
+                className="text-warm-gray hover:text-rose transition-all duration-300"
                 onClick={() => setShowInfo(!showInfo)}
                 data-testid="button-info"
               >
@@ -123,10 +125,10 @@ export default function Home() {
           <div className="space-y-4 sm:space-y-6">
 
             {/* Search Section */}
-            <Card>
+            <Card className="glass-card fade-in transition-all duration-300">
               <CardHeader>
-                <CardTitle className="flex items-center">
-                  <Search className="h-5 w-5 text-primary mr-2" />
+                <CardTitle className="flex items-center text-mocha font-serif font-light text-xl">
+                  <Search className="h-5 w-5 mr-3 text-rose" />
                   Word Search
                 </CardTitle>
               </CardHeader>
@@ -139,29 +141,29 @@ export default function Home() {
                     className="pr-10"
                     data-testid="input-search"
                   />
-                  <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-warm-gray" />
                 </div>
               </CardContent>
             </Card>
 
             {/* Analysis Controls */}
-            <Card>
+            <Card className="glass-card fade-in transition-all duration-300" style={{ animationDelay: '0.1s' }}>
               <CardHeader>
-                <CardTitle className="flex items-center">
-                  <BarChart3 className="h-5 w-5 text-primary mr-2" />
+                <CardTitle className="flex items-center text-mocha font-serif font-light text-xl">
+                  <BarChart3 className="h-5 w-5 mr-3 text-rose" />
                   Analysis Options
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-5">
                 <Button 
                   onClick={handleRunAnalysis}
-                  className="w-full text-base py-3 sm:py-2 sm:text-sm"
+                  className="w-full py-6 elegant-button bg-gradient-to-r from-rose-300 to-rose-200 hover:from-rose-400 hover:to-rose-300 text-white font-light tracking-wide text-base shadow-soft-lg"
                   disabled={isAnalyzing}
                   data-testid="button-analyze"
                 >
                   {isAnalyzing ? (
                     <>
-                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary-foreground mr-2"></div>
+                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
                       Analyzing...
                     </>
                   ) : (
@@ -172,33 +174,33 @@ export default function Home() {
                   )}
                 </Button>
                 
-                <div className="space-y-3">
-                  <div className="flex items-center space-x-2">
+                <div className="space-y-3 p-4 bg-white/40 rounded-2xl border border-soft">
+                  <div className="flex items-center space-x-3 hover:bg-white/50 p-2 rounded-xl transition-colors cursor-pointer">
                     <Checkbox 
                       id="wordcloud" 
                       checked={showWordCloud} 
                       onCheckedChange={(checked) => setShowWordCloud(checked === true)}
                       data-testid="checkbox-wordcloud"
                     />
-                    <label htmlFor="wordcloud" className="text-sm">Generate Word Cloud</label>
+                    <label htmlFor="wordcloud" className="text-sm text-mocha cursor-pointer flex-1">Generate Word Cloud</label>
                   </div>
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-center space-x-3 hover:bg-white/50 p-2 rounded-xl transition-colors cursor-pointer">
                     <Checkbox 
                       id="frequency" 
                       checked={showFrequency} 
                       onCheckedChange={(checked) => setShowFrequency(checked === true)}
                       data-testid="checkbox-frequency"
                     />
-                    <label htmlFor="frequency" className="text-sm">Show Word Frequency</label>
+                    <label htmlFor="frequency" className="text-sm text-mocha cursor-pointer flex-1">Show Word Frequency</label>
                   </div>
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-center space-x-3 hover:bg-white/50 p-2 rounded-xl transition-colors cursor-pointer">
                     <Checkbox 
                       id="chart" 
                       checked={showChart} 
                       onCheckedChange={(checked) => setShowChart(checked === true)}
                       data-testid="checkbox-chart"
                     />
-                    <label htmlFor="chart" className="text-sm">Display Bar Chart</label>
+                    <label htmlFor="chart" className="text-sm text-mocha cursor-pointer flex-1">Display Bar Chart</label>
                   </div>
                 </div>
               </CardContent>
@@ -210,50 +212,50 @@ export default function Home() {
 
             {/* Analysis Status */}
             {currentAnalysis && (
-              <Card>
+              <Card className="glass-card fade-in transition-all duration-300">
                 <CardHeader>
                   <div className="flex items-center justify-between">
-                    <CardTitle>Analysis Status</CardTitle>
+                    <CardTitle className="text-mocha font-serif font-light text-xl">Analysis Status</CardTitle>
                     <span 
-                      className="px-2 py-1 bg-green-100 text-green-700 rounded-md text-sm"
+                      className="px-4 py-1.5 bg-gradient-to-r from-rose-200 to-rose-100 text-mocha rounded-full text-xs font-light tracking-wide shadow-soft"
                       data-testid="status-complete"
                     >
-                      Complete
+                      ✓ Complete
                     </span>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="text-center p-3 bg-muted rounded-lg">
-                      <div className="text-2xl font-bold text-primary" data-testid="text-total-words">
+                    <div className="text-center p-5 bg-white/50 rounded-2xl border border-soft hover:bg-white/60 transition-all duration-300 hover:shadow-soft">
+                      <div className="text-3xl font-serif font-light text-rose soft-glow" data-testid="text-total-words">
                         {currentAnalysis.totalWords.toLocaleString()}
                       </div>
-                      <div className="text-sm text-muted-foreground">Total Words</div>
+                      <div className="text-xs text-warm-gray font-light tracking-wider mt-2 uppercase">Total Words</div>
                     </div>
-                    <div className="text-center p-3 bg-muted rounded-lg">
-                      <div className="text-2xl font-bold text-primary" data-testid="text-unique-words">
+                    <div className="text-center p-5 bg-white/50 rounded-2xl border border-soft hover:bg-white/60 transition-all duration-300 hover:shadow-soft">
+                      <div className="text-3xl font-serif font-light text-rose soft-glow" data-testid="text-unique-words">
                         {currentAnalysis.uniqueWords.toLocaleString()}
                       </div>
-                      <div className="text-sm text-muted-foreground">Unique Words</div>
+                      <div className="text-xs text-warm-gray font-light tracking-wider mt-2 uppercase">Unique Words</div>
                     </div>
-                    <div className="text-center p-3 bg-muted rounded-lg">
-                      <div className="text-2xl font-bold text-primary" data-testid="text-processing-time">
+                    <div className="text-center p-5 bg-white/50 rounded-2xl border border-soft hover:bg-white/60 transition-all duration-300 hover:shadow-soft">
+                      <div className="text-3xl font-serif font-light text-rose soft-glow" data-testid="text-processing-time">
                         {currentAnalysis.processingTime}
                       </div>
-                      <div className="text-sm text-muted-foreground">Processing Time</div>
+                      <div className="text-xs text-warm-gray font-light tracking-wider mt-2 uppercase">Processing Time</div>
                     </div>
                   </div>
                   
                   {currentAnalysis.scriptureNames && currentAnalysis.scriptureNames.length > 0 && (
-                    <div className="mt-4 pt-4 border-t border-border">
-                      <div className="text-sm font-semibold text-muted-foreground mb-2">
-                        Scriptures Analyzed ({currentAnalysis.scriptureNames.length}):
+                    <div className="mt-5 pt-5 border-t border-soft">
+                      <div className="text-sm font-light text-warm-gray mb-3 tracking-wide">
+                        Scriptures Analyzed ({currentAnalysis.scriptureNames.length})
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {currentAnalysis.scriptureNames.map((scripture, index) => (
                           <span 
                             key={index}
-                            className="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium"
+                            className="px-3 py-1.5 bg-rose/10 text-rose rounded-full text-xs font-light"
                             data-testid={`scripture-name-${index}`}
                           >
                             {scripture}
@@ -268,16 +270,17 @@ export default function Home() {
 
             {/* Word Cloud Section */}
             {currentAnalysis && showWordCloud && (
-              <Card>
+              <Card className="glass-card fade-in transition-all duration-300">
                 <CardHeader>
                   <div className="flex items-center justify-between">
-                    <CardTitle className="flex items-center">
-                      <Cloud className="h-5 w-5 text-primary mr-2" />
+                    <CardTitle className="flex items-center text-mocha font-serif font-light text-xl">
+                      <Cloud className="h-5 w-5 text-rose mr-3" />
                       Word Cloud Visualization
                     </CardTitle>
                     <Button 
                       variant="ghost" 
                       size="sm"
+                      className="text-warm-gray hover:text-rose"
                       data-testid="button-download-wordcloud"
                     >
                       <Download className="h-4 w-4" />
@@ -295,24 +298,24 @@ export default function Home() {
 
             {/* Top Words Frequency */}
             {currentAnalysis && showFrequency && (
-              <Card>
+              <Card className="glass-card fade-in transition-all duration-300">
                 <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <List className="h-5 w-5 text-primary mr-2" />
+                  <CardTitle className="flex items-center text-mocha font-serif font-light text-xl">
+                    <List className="h-5 w-5 text-rose mr-3" />
                     Top 15 Most Frequent Words
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                     {currentAnalysis.topWords.slice(0, 15).map((item, index) => (
                       <div 
                         key={index} 
-                        className="flex items-center justify-between p-3 bg-muted rounded-lg cursor-pointer hover:bg-muted/80 transition-colors"
+                        className="flex items-center justify-between p-3 bg-white/50 rounded-xl cursor-pointer hover:bg-white/70 transition-all duration-300 border border-soft hover:shadow-soft"
                         onClick={() => handleGlossaryClick(item.word)}
                         data-testid={`word-item-${index}`}
                       >
-                        <span className="font-medium">{item.word}</span>
-                        <span className="text-sm text-muted-foreground">{item.count}</span>
+                        <span className="font-light text-mocha">{item.word}</span>
+                        <span className="text-sm text-rose font-light">{item.count}</span>
                       </div>
                     ))}
                   </div>
@@ -322,10 +325,10 @@ export default function Home() {
 
             {/* Bar Chart Section */}
             {currentAnalysis && showChart && (
-              <Card>
+              <Card className="glass-card fade-in transition-all duration-300">
                 <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <BarChart3 className="h-5 w-5 text-primary mr-2" />
+                  <CardTitle className="flex items-center text-mocha font-serif font-light text-xl">
+                    <BarChart3 className="h-5 w-5 text-rose mr-3" />
                     Top 10 Words Bar Chart
                   </CardTitle>
                 </CardHeader>
@@ -349,25 +352,25 @@ export default function Home() {
 
       {/* Info Modal */}
       {showInfo && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50" onClick={() => setShowInfo(false)}>
-          <Card className="max-w-2xl mx-4 p-6" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 bg-white/30 backdrop-blur-md flex items-center justify-center z-50 modal-backdrop" onClick={() => setShowInfo(false)}>
+          <Card className="glass-card max-w-2xl mx-4 shadow-soft-lg" onClick={(e) => e.stopPropagation()}>
             <CardHeader>
-              <CardTitle className="flex items-center">
-                <HelpCircle className="h-5 w-5 text-primary mr-2" />
+              <CardTitle className="flex items-center text-mocha font-serif font-light text-2xl">
+                <HelpCircle className="h-5 w-5 text-rose mr-3" />
                 About Scripture Analyzer
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-5">
               <div>
-                <h3 className="font-semibold text-foreground mb-2">What is Scripture Analyzer?</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <h3 className="font-serif font-light text-mocha mb-2 text-lg">What is Scripture Analyzer?</h3>
+                <p className="text-sm text-warm-gray leading-relaxed font-light">
                   Scripture Analyzer is a powerful tool for analyzing sacred texts from cloud storage. The app automatically fetches text files from your storage and provides insights through word frequency analysis and visual word clouds.
                 </p>
               </div>
               
               <div>
-                <h3 className="font-semibold text-foreground mb-2">How to Use</h3>
-                <ul className="text-sm text-muted-foreground space-y-2 list-disc list-inside">
+                <h3 className="font-serif font-light text-mocha mb-2 text-lg">How to Use</h3>
+                <ul className="text-sm text-warm-gray space-y-2 list-disc list-inside font-light">
                   <li>Make sure your text files are uploaded to your cloud storage</li>
                   <li>Optionally enter a word to search for in the text</li>
                   <li>Click "Run Analysis" to generate insights</li>
@@ -376,14 +379,14 @@ export default function Home() {
               </div>
 
               <div>
-                <h3 className="font-semibold text-foreground mb-2">Search Feature</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <h3 className="font-serif font-light text-mocha mb-2 text-lg">Search Feature</h3>
+                <p className="text-sm text-warm-gray leading-relaxed font-light">
                   When you search for a word, the app will show you where it appears in the text and, if available, display the word's meaning and context from the built-in glossary.
                 </p>
               </div>
               
               <div className="flex justify-end pt-4">
-                <Button onClick={() => setShowInfo(false)} data-testid="button-close-info">
+                <Button onClick={() => setShowInfo(false)} className="elegant-button bg-gradient-to-r from-rose-300 to-rose-200 hover:from-rose-400 hover:to-rose-300 text-white font-light tracking-wide shadow-soft" data-testid="button-close-info">
                   Close
                 </Button>
               </div>
@@ -406,11 +409,16 @@ export default function Home() {
 
       {/* Loading Overlay */}
       {isAnalyzing && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
-          <Card className="p-8 text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-            <h3 className="text-lg font-semibold mb-2">Processing Scripture</h3>
-            <p className="text-muted-foreground">Analyzing text and generating word cloud...</p>
+        <div className="fixed inset-0 bg-white/40 backdrop-blur-md flex items-center justify-center z-50">
+          <Card className="glass-card p-10 text-center shadow-soft-lg">
+            <div className="relative mb-6">
+              <div className="animate-spin rounded-full h-16 w-16 border-2 border-rose/30 border-t-rose mx-auto"></div>
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-12 h-12 bg-rose/20 rounded-full breathe"></div>
+              </div>
+            </div>
+            <h3 className="text-xl font-serif font-light text-mocha mb-2">Processing Scripture</h3>
+            <p className="text-warm-gray font-light text-sm">Analyzing text and generating word cloud...</p>
           </Card>
         </div>
       )}
