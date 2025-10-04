@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: scripture-analyzer
+    env: docker
+    region: oregon
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: NODE_ENV
+        value: production
