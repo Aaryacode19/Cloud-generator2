@@ -223,6 +223,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
           context: "Throughout Hindu scriptures, Om represents the cosmic sound and is considered the most sacred mantra.",
           relatedTerms: ["brahman", "mantra", "sacred"]
         },
+        "krishna": {
+          definition: "Krishna is a major deity in Hinduism, revered as the eighth avatar of Vishnu and the Supreme Being. In the Bhagavad Gita, Krishna serves as Arjuna's charioteer and spiritual guide, revealing profound teachings about duty, devotion, and the path to liberation.",
+          context: "The Bhagavad Gita is presented as a conversation between Krishna and Arjuna on the battlefield of Kurukshetra, where Krishna imparts divine wisdom about life, death, action, and the nature of reality.",
+          relatedTerms: ["arjuna", "vishnu", "bhagavad gita", "avatar"]
+        },
+        "arjuna": {
+          definition: "Arjuna is one of the five Pandava brothers and the central protagonist of the Bhagavad Gita. A skilled warrior, he faces a moral dilemma about fighting his own relatives in the Kurukshetra war, leading to Krishna's teachings.",
+          context: "Arjuna's questions and doubts form the framework for Krishna's teachings in the Gita. His internal conflict represents the universal human struggle between duty and emotion.",
+          relatedTerms: ["krishna", "pandava", "kurukshetra", "warrior"]
+        },
         "dharma": {
           definition: "Dharma means duty, righteousness, and moral order. In the Bhagavad Gita, it represents one's sacred responsibility in life, encompassing both individual duty based on one's position and stage of life, as well as universal principles of righteous living.",
           context: "Throughout the Bhagavad Gita, Krishna emphasizes the importance of following one's dharma without attachment to results. The concept appears in key verses about duty, action, and spiritual practice.",
@@ -232,6 +242,56 @@ export async function registerRoutes(app: Express): Promise<Server> {
           definition: "Karma refers to action and its consequences. The Gita emphasises selfless action (karma yoga) as a path to liberation.",
           context: "Krishna teaches Arjuna about performing actions without attachment to results, which is the essence of karma yoga.",
           relatedTerms: ["dharma", "yoga", "action"]
+        },
+        "yoga": {
+          definition: "Yoga means union or discipline. In the Bhagavad Gita, Krishna describes multiple paths of yoga: Karma Yoga (path of selfless action), Bhakti Yoga (path of devotion), Jnana Yoga (path of knowledge), and Raja Yoga (path of meditation).",
+          context: "The Gita presents yoga not just as physical practice but as various spiritual disciplines leading to union with the divine. Each chapter is titled as a different form of yoga.",
+          relatedTerms: ["karma", "bhakti", "jnana", "meditation"]
+        },
+        "brahman": {
+          definition: "Brahman is the ultimate reality, the supreme cosmic spirit in Hindu philosophy. It is the eternal, unchanging truth that underlies all existence.",
+          context: "In the Bhagavad Gita, Krishna reveals himself as Brahman, the absolute reality beyond all forms and manifestations. Understanding Brahman is considered the highest knowledge.",
+          relatedTerms: ["atman", "om", "supreme", "absolute"]
+        },
+        "atman": {
+          definition: "Atman is the individual soul or self, considered eternal and indestructible in Hindu philosophy. It is believed to be identical with Brahman.",
+          context: "Krishna teaches that the atman is eternal and cannot be destroyed. Understanding the true nature of the atman frees one from fear of death.",
+          relatedTerms: ["brahman", "soul", "self", "eternal"]
+        },
+        "moksha": {
+          definition: "Moksha means liberation or release from the cycle of birth, death, and rebirth (samsara). It is the ultimate spiritual goal in Hindu philosophy.",
+          context: "The Bhagavad Gita teaches various paths to achieve moksha through yoga, devotion, knowledge, and selfless action.",
+          relatedTerms: ["liberation", "samsara", "nirvana", "freedom"]
+        },
+        "bhakti": {
+          definition: "Bhakti means devotion or loving devotion to God. Bhakti Yoga is the path of achieving union with the divine through love and devotion.",
+          context: "Krishna emphasizes bhakti as one of the most accessible paths to spiritual realization, stating that even a little devotion can lead to great spiritual progress.",
+          relatedTerms: ["devotion", "yoga", "krishna", "love"]
+        },
+        "nirvana": {
+          definition: "Nirvana is the state of perfect peace, liberation from suffering and the cycle of rebirth in Buddhism. It represents the extinguishing of desire, hatred, and ignorance.",
+          context: "In Buddhist teachings, nirvana is achieved through following the Noble Eightfold Path and is the ultimate goal of Buddhist practice.",
+          relatedTerms: ["moksha", "enlightenment", "liberation", "buddha"]
+        },
+        "buddha": {
+          definition: "Buddha means 'the awakened one' or 'the enlightened one.' It refers to Siddhartha Gautama, the founder of Buddhism, who achieved enlightenment and taught the path to liberation from suffering.",
+          context: "The Buddha taught the Four Noble Truths and the Eightfold Path as the way to end suffering and achieve nirvana.",
+          relatedTerms: ["enlightenment", "nirvana", "dharma", "buddhism"]
+        },
+        "tao": {
+          definition: "Tao (or Dao) means 'the way' or 'the path' in Chinese philosophy. It represents the fundamental nature of the universe, the source of all existence, and the natural order that governs all things.",
+          context: "In Taoism, living in harmony with the Tao means following the natural flow of life, practicing non-action (wu wei), and maintaining balance.",
+          relatedTerms: ["way", "path", "wu wei", "balance"]
+        },
+        "samsara": {
+          definition: "Samsara is the cycle of birth, death, and rebirth in Hindu and Buddhist philosophy. It is the continuous cycle of existence driven by karma.",
+          context: "Liberation from samsara (moksha or nirvana) is a central goal in both Hindu and Buddhist traditions.",
+          relatedTerms: ["rebirth", "karma", "moksha", "cycle"]
+        },
+        "vedas": {
+          definition: "The Vedas are the oldest sacred texts of Hinduism, composed in Sanskrit. They are considered the foundation of Hindu philosophy and contain hymns, rituals, and spiritual knowledge.",
+          context: "The Bhagavad Gita references Vedic knowledge while also transcending it, presenting a synthesis of various spiritual paths.",
+          relatedTerms: ["scripture", "hinduism", "knowledge", "sacred"]
         }
       };
 
