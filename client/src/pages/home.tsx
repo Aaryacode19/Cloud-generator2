@@ -96,17 +96,17 @@ export default function Home() {
   return (
     <div className="min-h-screen relative z-10">
       {/* Header */}
-      <header className="glass-card border-soft sticky top-0 z-40 backdrop-blur-xl shadow-soft rounded-b-[3rem]">
+      <header className="sticky top-0 z-40 curved-header-3d">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center space-x-2">
-              <h1 className="text-xl sm:text-2xl font-serif font-light text-navy soft-glow tracking-wide">
+              <h1 className="text-xl sm:text-2xl font-serif font-light text-white tracking-wide drop-shadow-lg">
                 Scripture Analyzer
               </h1>
             </div>
             <div className="flex items-center space-x-4">
               <button 
-                className="text-steel hover:text-azure transition-all duration-300"
+                className="text-white/80 hover:text-white transition-all duration-300"
                 onClick={() => setShowInfo(!showInfo)}
                 data-testid="button-info"
               >
@@ -174,8 +174,8 @@ export default function Home() {
                   )}
                 </Button>
                 
-                <div className="space-y-2 p-3 bg-white/40 rounded-2xl border border-soft">
-                  <div className="flex items-center space-x-3 hover:bg-white/50 p-2 rounded-xl transition-colors cursor-pointer">
+                <div className="space-y-2 p-3 bg-white/70 rounded-2xl border border-soft">
+                  <div className="flex items-center space-x-3 hover:bg-white/85 p-2 rounded-xl transition-colors cursor-pointer">
                     <Checkbox 
                       id="wordcloud" 
                       checked={showWordCloud} 
@@ -184,7 +184,7 @@ export default function Home() {
                     />
                     <label htmlFor="wordcloud" className="text-sm text-navy cursor-pointer flex-1">Generate Word Cloud</label>
                   </div>
-                  <div className="flex items-center space-x-3 hover:bg-white/50 p-2 rounded-xl transition-colors cursor-pointer">
+                  <div className="flex items-center space-x-3 hover:bg-white/85 p-2 rounded-xl transition-colors cursor-pointer">
                     <Checkbox 
                       id="frequency" 
                       checked={showFrequency} 
@@ -193,7 +193,7 @@ export default function Home() {
                     />
                     <label htmlFor="frequency" className="text-sm text-navy cursor-pointer flex-1">Show Word Frequency</label>
                   </div>
-                  <div className="flex items-center space-x-3 hover:bg-white/50 p-2 rounded-xl transition-colors cursor-pointer">
+                  <div className="flex items-center space-x-3 hover:bg-white/85 p-2 rounded-xl transition-colors cursor-pointer">
                     <Checkbox 
                       id="chart" 
                       checked={showChart} 
@@ -226,19 +226,19 @@ export default function Home() {
                 </CardHeader>
                 <CardContent className="pt-0">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <div className="text-center p-3 bg-white/50 rounded-2xl border border-soft hover:bg-white/60 transition-all duration-300 hover:shadow-soft">
+                    <div className="text-center p-3 bg-white/80 rounded-2xl border border-soft hover:bg-white/90 transition-all duration-300 hover:shadow-soft">
                       <div className="text-2xl font-serif font-light text-azure soft-glow" data-testid="text-total-words">
                         {currentAnalysis.totalWords.toLocaleString()}
                       </div>
                       <div className="text-xs text-steel font-light tracking-wider mt-1 uppercase">Total Words</div>
                     </div>
-                    <div className="text-center p-3 bg-white/50 rounded-2xl border border-soft hover:bg-white/60 transition-all duration-300 hover:shadow-soft">
+                    <div className="text-center p-3 bg-white/80 rounded-2xl border border-soft hover:bg-white/90 transition-all duration-300 hover:shadow-soft">
                       <div className="text-2xl font-serif font-light text-azure soft-glow" data-testid="text-unique-words">
                         {currentAnalysis.uniqueWords.toLocaleString()}
                       </div>
                       <div className="text-xs text-steel font-light tracking-wider mt-1 uppercase">Unique Words</div>
                     </div>
-                    <div className="text-center p-3 bg-white/50 rounded-2xl border border-soft hover:bg-white/60 transition-all duration-300 hover:shadow-soft">
+                    <div className="text-center p-3 bg-white/80 rounded-2xl border border-soft hover:bg-white/90 transition-all duration-300 hover:shadow-soft">
                       <div className="text-2xl font-serif font-light text-azure soft-glow" data-testid="text-processing-time">
                         {currentAnalysis.processingTime}
                       </div>
@@ -310,7 +310,7 @@ export default function Home() {
                     {currentAnalysis.topWords.slice(0, 15).map((item, index) => (
                       <div 
                         key={index} 
-                        className="flex items-center justify-between p-3 bg-white/50 rounded-xl cursor-pointer hover:bg-white/70 transition-all duration-300 border border-soft hover:shadow-soft"
+                        className="flex items-center justify-between p-3 bg-white/80 rounded-xl cursor-pointer hover:bg-white/90 transition-all duration-300 border border-soft hover:shadow-soft"
                         onClick={() => handleGlossaryClick(item.word)}
                         data-testid={`word-item-${index}`}
                       >
