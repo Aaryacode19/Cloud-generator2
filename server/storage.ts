@@ -58,7 +58,7 @@ export class MemStorage implements IStorage {
       totalWords: insertResult.totalWords,
       uniqueWords: insertResult.uniqueWords,
       wordCloudData: insertResult.wordCloudData ?? null,
-      searchResults: (insertResult.searchResults as Array<{text: string, reference: string, scripture: string}> | undefined) ?? null,
+      wordResults: (insertResult.wordResults as Array<{word: string, results: Array<{text: string, reference: string, scripture: string}>, count: number}> | undefined) ?? null,
       processingTime: insertResult.processingTime ?? null,
       createdAt: new Date()
     };

@@ -213,7 +213,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
             totalWords: z.number(),
             uniqueWords: z.number(),
             wordCloudData: z.string(),
-            searchResults: z.array(z.object({ text: z.string(), reference: z.string(), scripture: z.string() })).nullable().optional(),
+            wordResults: z.array(z.object({ 
+              word: z.string(), 
+              results: z.array(z.object({ text: z.string(), reference: z.string(), scripture: z.string() })),
+              count: z.number()
+            })).optional(),
             error: z.string().optional()
           });
           
@@ -237,7 +241,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             totalWords: validatedResult.totalWords,
             uniqueWords: validatedResult.uniqueWords,
             wordCloudData: validatedResult.wordCloudData,
-            searchResults: validatedResult.searchResults || null,
+            wordResults: validatedResult.wordResults || [],
             processingTime,
           });
 

@@ -29,7 +29,7 @@ interface AnalysisResult {
   totalWords: number;
   uniqueWords: number;
   wordCloudData: string;
-  searchResults: Array<{text: string, reference: string, scripture: string}> | null;
+  wordResults: Array<{word: string, results: Array<{text: string, reference: string, scripture: string}>, count: number}> | null;
   processingTime: string;
 }
 
@@ -328,10 +328,10 @@ export default function Home() {
             )}
 
             {/* Search Results Section */}
-            {currentAnalysis && currentAnalysis.searchResults && currentAnalysis.searchResults.length > 0 && (
+            {currentAnalysis && currentAnalysis.wordResults && currentAnalysis.wordResults.length > 0 && (
               <SearchResults 
                 searchTerm={currentAnalysis.searchTerm || ""}
-                results={currentAnalysis.searchResults}
+                wordResults={currentAnalysis.wordResults}
               />
             )}
 

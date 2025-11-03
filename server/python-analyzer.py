@@ -22,7 +22,7 @@ try:
 except:
     pass
 
-def analyze_text_file(file_path, search_word=""):
+def analyze_text_file(file_path, search_words=""):
     # Read and preprocess text
     with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
         raw = f.read()
@@ -68,30 +68,42 @@ def analyze_text_file(file_path, search_word=""):
     img_buffer.seek(0)
     word_cloud_data = base64.b64encode(img_buffer.read()).decode('utf-8')
     
-    # Search for specific word if provided
-    search_results = []
-    if search_word:
-        lines = raw.splitlines()
-        current_scripture = scripture_names[0] if scripture_names else "Unknown"
+    # Search for multiple words if provided
+    word_results = []
+    if search_words:
+        # Split search terms by spaces to get individual words
+        search_word_list = [word.strip().lower() for word in search_words.split() if word.strip()]
         
-        for i, line in enumerate(lines):
-            # Check if this line is a scripture marker
-            marker_match = re.match(scripture_marker_pattern, line)
-            if marker_match:
-                current_scripture = marker_match.group(1).strip()
-                continue
+        for search_word in search_word_list:
+            search_results = []
+            lines = raw.splitlines()
+            current_scripture = scripture_names[0] if scripture_names else "Unknown"
             
-            if search_word.lower() in line.lower():
-                # Clean up the line
-                clean_line = re.sub(r'\s+', ' ', line.strip())
-                if clean_line and len(clean_line) > 10:  # Skip very short lines
-                    search_results.append({
-                        "text": clean_line,
-                        "reference": f"Line {i+1}",
-                        "scripture": current_scripture
-                    })
-                if len(search_results) >= 10:  # Limit to 10 results
-                    break
+            for i, line in enumerate(lines):
+                # Check if this line is a scripture marker
+                marker_match = re.match(scripture_marker_pattern, line)
+                if marker_match:
+                    current_scripture = marker_match.group(1).strip()
+                    continue
+                
+                if search_word in line.lower():
+                    # Clean up the line
+                    clean_line = re.sub(r'\s+', ' ', line.strip())
+                    if clean_line and len(clean_line) > 10:  # Skip very short lines
+                        search_results.append({
+                            "text": clean_line,
+                            "reference": f"Line {i+1}",
+                            "scripture": current_scripture
+                        })
+                    if len(search_results) >= 10:  # Limit to 10 results per word
+                        break
+            
+            # Add results for this word
+            word_results.append({
+                "word": search_word,
+                "results": search_results,
+                "count": len(search_results)
+            })
     
     return {
         "scriptureNames": scripture_names if scripture_names else ["Combined Scriptures"],
@@ -99,7 +111,7 @@ def analyze_text_file(file_path, search_word=""):
         "totalWords": total_words,
         "uniqueWords": len(set(tokens)),
         "wordCloudData": f"data:image/png;base64,{word_cloud_data}",
-        "searchResults": search_results
+        "wordResults": word_results
     }
 
 def main():
@@ -109,10 +121,10 @@ def main():
     
     file_path = sys.argv[1]
     output_dir = sys.argv[2]
-    search_word = sys.argv[3].strip() if len(sys.argv) > 3 else ""
+    search_words = sys.argv[3].strip() if len(sys.argv) > 3 else ""
     
     try:
-        result = analyze_text_file(file_path, search_word)
+        result = analyze_text_file(file_path, search_words)
         print(json.dumps(result))
     except Exception as e:
         print(json.dumps({"error": str(e)}), file=sys.stderr)

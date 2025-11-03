@@ -19,7 +19,7 @@ export const analysisResults = pgTable("analysis_results", {
   totalWords: integer("total_words").notNull(),
   uniqueWords: integer("unique_words").notNull(),
   wordCloudData: text("word_cloud_data"),
-  searchResults: json("search_results").$type<Array<{text: string, reference: string, scripture: string}>>(),
+  wordResults: json("word_results").$type<Array<{word: string, results: Array<{text: string, reference: string, scripture: string}>, count: number}>>(),
   processingTime: text("processing_time"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
