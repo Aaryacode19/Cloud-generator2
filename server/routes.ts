@@ -112,30 +112,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Filter files based on search term if provided
       if (trimmedSearchTerm !== "") {
         console.log(`Filtering files for search term: "${trimmedSearchTerm}"`);
-        const searchLower = trimmedSearchTerm.toLowerCase();
         
-        // Check each file for the search term and log results
-        const fileMatches = files.map(file => ({
-          name: file.name,
-          contains: file.content.toLowerCase().includes(searchLower)
-        }));
+        // Split search term into individual words
+        const searchWords = trimmedSearchTerm.toLowerCase().split(/\s+/).filter(w => w.length > 0);
+        console.log(`Search words: ${searchWords.join(', ')}`);
+        
+        // Check each file for ANY of the search words
+        const fileMatches = files.map(file => {
+          const contentLower = file.content.toLowerCase();
+          const matchingWords = searchWords.filter(word => contentLower.includes(word));
+          return {
+            name: file.name,
+            matchingWords,
+            contains: matchingWords.length > 0
+          };
+        });
         
         console.log('Search results per file:');
         fileMatches.forEach(fm => {
-          console.log(`  ${fm.name}: ${fm.contains ? 'YES' : 'NO'}`);
+          console.log(`  ${fm.name}: ${fm.contains ? `YES (${fm.matchingWords.join(', ')})` : 'NO'}`);
         });
         
-        const matchingFiles = files.filter(file => 
-          file.content.toLowerCase().includes(searchLower)
-        );
+        const matchingFiles = files.filter(file => {
+          const contentLower = file.content.toLowerCase();
+          return searchWords.some(word => contentLower.includes(word));
+        });
         
         if (matchingFiles.length === 0) {
           return res.status(404).json({ 
-            error: `No files found containing the search term "${trimmedSearchTerm}". Please try a different search term or run analysis without a search term.` 
+            error: `No files found containing any of the search words: ${searchWords.join(', ')}. Please try a different search term or run analysis without a search term.` 
           });
         }
         
-        console.log(`Filtered from ${files.length} to ${matchingFiles.length} files containing "${trimmedSearchTerm}"`);
+        console.log(`Filtered from ${files.length} to ${matchingFiles.length} files containing any of the search words`);
         console.log(`Matching files: ${matchingFiles.map(f => f.name).join(', ')}`);
         files = matchingFiles;
       } else {
