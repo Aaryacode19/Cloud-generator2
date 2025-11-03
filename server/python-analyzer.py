@@ -109,7 +109,7 @@ def main():
     
     file_path = sys.argv[1]
     output_dir = sys.argv[2]
-    search_word = sys.argv[3] if len(sys.argv) > 3 else ""
+    search_word = sys.argv[3].strip() if len(sys.argv) > 3 else ""
     
     try:
         result = analyze_text_file(file_path, search_word)

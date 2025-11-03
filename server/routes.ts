@@ -62,6 +62,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       const { searchTerm } = validation.data;
+      
+      // Trim the search term to remove whitespace
+      const trimmedSearchTerm = searchTerm ? searchTerm.trim() : "";
 
       // Try to fetch from Supabase first, then fall back to local files
       let files = await fetchTextFilesFromStorage();
@@ -79,9 +82,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.log(`File names: ${files.map(f => f.name).join(', ')}`);
 
       // Filter files based on search term if provided
-      if (searchTerm && searchTerm.trim() !== "") {
-        console.log(`Filtering files for search term: "${searchTerm}"`);
-        const searchLower = searchTerm.toLowerCase();
+      if (trimmedSearchTerm !== "") {
+        console.log(`Filtering files for search term: "${trimmedSearchTerm}"`);
+        const searchLower = trimmedSearchTerm.toLowerCase();
         
         // Check each file for the search term and log results
         const fileMatches = files.map(file => ({
@@ -100,11 +103,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         if (matchingFiles.length === 0) {
           return res.status(404).json({ 
-            error: `No files found containing the search term "${searchTerm}". Please try a different search term or run analysis without a search term.` 
+            error: `No files found containing the search term "${trimmedSearchTerm}". Please try a different search term or run analysis without a search term.` 
           });
         }
         
-        console.log(`Filtered from ${files.length} to ${matchingFiles.length} files containing "${searchTerm}"`);
+        console.log(`Filtered from ${files.length} to ${matchingFiles.length} files containing "${trimmedSearchTerm}"`);
         console.log(`Matching files: ${matchingFiles.map(f => f.name).join(', ')}`);
         files = matchingFiles;
       } else {
@@ -140,7 +143,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         pythonScript,
         tempFilePath,
         outputDir,
-        searchTerm || ""
+        trimmedSearchTerm
       ]);
 
       let outputData = "";
@@ -200,7 +203,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const validatedResult = validationResult.data;
           const analysisResult = await storage.createAnalysisResult({
             scriptureId: "supabase-files",
-            searchTerm: searchTerm || null,
+            searchTerm: trimmedSearchTerm || null,
             scriptureNames: validatedResult.scriptureNames,
             topWords: validatedResult.topWords,
             totalWords: validatedResult.totalWords,

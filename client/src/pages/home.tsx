@@ -84,7 +84,7 @@ export default function Home() {
   const handleRunAnalysis = () => {
     setIsAnalyzing(true);
     analysisMutation.mutate({ 
-      searchTerm: searchTerm || undefined 
+      searchTerm: searchTerm.trim() || undefined 
     });
   };
 
