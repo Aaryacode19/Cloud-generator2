@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import AdmZip from 'adm-zip';
 
 let supabaseInstance: SupabaseClient | null = null;
 
@@ -54,14 +55,10 @@ export async function fetchTextFilesFromStorage(bucketName: string = 'text files
       return [];
     }
 
-    // Filter for txt files only
-    const txtFiles = files.filter(file => file.name.endsWith('.txt'));
-    console.log(`Found ${txtFiles.length} .txt files:`, txtFiles.map(f => f.name));
-
-    // Download each txt file
+    // Download files (both .txt and .zip)
     const fileContents: { name: string; content: string }[] = [];
     
-    for (const file of txtFiles) {
+    for (const file of files) {
       const { data, error: downloadError } = await client.storage
         .from(bucketName)
         .download(file.name);
@@ -72,14 +69,47 @@ export async function fetchTextFilesFromStorage(bucketName: string = 'text files
       }
 
       if (data) {
-        const content = await data.text();
-        fileContents.push({
-          name: file.name,
-          content
-        });
+        const buffer = Buffer.from(await data.arrayBuffer());
+        
+        // Check if it's a ZIP file
+        const isZip = buffer.length >= 2 && buffer[0] === 0x50 && buffer[1] === 0x4B; // "PK"
+        
+        if (isZip) {
+          // Extract text files from ZIP
+          console.log(`Extracting ZIP file from Supabase: ${file.name}`);
+          try {
+            const zip = new AdmZip(buffer);
+            const zipEntries = zip.getEntries();
+            
+            for (const entry of zipEntries) {
+              // Skip directories and non-txt files
+              if (entry.isDirectory || !entry.entryName.endsWith('.txt')) {
+                continue;
+              }
+              
+              const content = entry.getData().toString('utf-8');
+              const fileName = entry.entryName.split('/').pop() || entry.entryName;
+              fileContents.push({
+                name: fileName,
+                content
+              });
+              console.log(`Extracted from Supabase: ${fileName} (${content.length} characters)`);
+            }
+          } catch (zipError) {
+            console.error(`Error extracting ZIP file ${file.name}:`, zipError);
+          }
+        } else if (file.name.endsWith('.txt')) {
+          // Read as plain text file
+          const content = buffer.toString('utf-8');
+          fileContents.push({
+            name: file.name,
+            content
+          });
+        }
       }
     }
 
+    console.log(`Total text files extracted from Supabase: ${fileContents.length}`);
     return fileContents;
   } catch (error) {
     console.error('Error fetching files from Supabase:', error);

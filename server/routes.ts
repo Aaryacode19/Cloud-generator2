@@ -7,6 +7,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { z } from "zod";
 import { fetchTextFilesFromStorage } from "./supabase-client";
+import AdmZip from "adm-zip";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -28,18 +29,45 @@ async function fetchLocalTextFiles(): Promise<{ name: string; content: string }[
     
     if (stats.isFile()) {
       try {
-        const content = fs.readFileSync(filePath, 'utf-8');
-        textFiles.push({
-          name: file,
-          content
-        });
+        // Check if it's a ZIP file by reading the first 2 bytes
+        const buffer = fs.readFileSync(filePath);
+        const isZip = buffer.length >= 2 && buffer[0] === 0x50 && buffer[1] === 0x4B; // "PK"
+        
+        if (isZip) {
+          // Extract text files from ZIP
+          console.log(`Extracting ZIP file: ${file}`);
+          const zip = new AdmZip(filePath);
+          const zipEntries = zip.getEntries();
+          
+          for (const entry of zipEntries) {
+            // Skip directories and non-txt files
+            if (entry.isDirectory || !entry.entryName.endsWith('.txt')) {
+              continue;
+            }
+            
+            const content = entry.getData().toString('utf-8');
+            const fileName = path.basename(entry.entryName);
+            textFiles.push({
+              name: fileName,
+              content
+            });
+            console.log(`Extracted: ${fileName} (${content.length} characters)`);
+          }
+        } else {
+          // Read as plain text file
+          const content = buffer.toString('utf-8');
+          textFiles.push({
+            name: file,
+            content
+          });
+        }
       } catch (error) {
         console.error(`Error reading file ${file}:`, error);
       }
     }
   }
   
-  console.log(`Found ${textFiles.length} local files`);
+  console.log(`Found ${textFiles.length} text files from local storage`);
   return textFiles;
 }
 
