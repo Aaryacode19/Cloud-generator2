@@ -176,7 +176,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Run Python analysis script
       const pythonScript = path.join(__dirname, "python-analyzer.py");
-      const python = spawn("python3", [
+      const python = spawn("python", [
         pythonScript,
         tempFilePath,
         outputDir,
